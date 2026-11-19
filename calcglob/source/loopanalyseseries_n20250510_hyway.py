@@ -141,10 +141,35 @@ code=generalcode
 loopanalyseseries2.loopanalyseseries2(expidlist=expidlist,refidlist=refidlist,wlist=wlist,legendlist=legendlist,shiftlist=shiftlist,smoothlist=smoothlist,variablelist=variablelist,typevarlist=typevarlist,freqtype=freqtype,description=description,code=code,figlayout=figlayout,colorlist=colorlist,linestylelist=linestylelist)
 
 
+#
+# 4. HYWAY ONLY
+#----------------------------------------------------------------
+#
+expidlist=[ \
+           'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_ch4emi_s01_hyway_20260403', \
+           'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_ch4emi_h2plus100tg_s01_hyway_20260403']
+#
+refidlist=expidlist
+wlist=[1.,0.]
+legendlist=[\
+            'HYway (CH4emi)', \
+            'HYway (CH4emi,H2+100Tg/yr)']
+#
+smoothlist=[0,0]
+shiftlist=[0,0]
+colorlist=[0,1]
+linestylelist=[0,0]
+
+variablelist=[ \
+              'SFCH4','DF_CH4','TAU_CH4_DF']  
+#
+code=generalcode
+#
+loopanalyseseries2.loopanalyseseries2(expidlist=expidlist,refidlist=refidlist,wlist=wlist,legendlist=legendlist,shiftlist=shiftlist,smoothlist=smoothlist,variablelist=variablelist,typevarlist=typevarlist,freqtype=freqtype,description=description,code=code,figlayout=figlayout,colorlist=colorlist,linestylelist=linestylelist)
 
 
 description='typevarcommon'
-# 4. HYWAY ONLY
+# 5. HYWAY ONLY
 #------------------------------------------------------------------------
 #
 expidlist=[ \
@@ -167,7 +192,13 @@ code=generalcode
 #
 loopanalyseseries2.loopanalyseseries2(expidlist=expidlist,refidlist=refidlist,wlist=wlist,legendlist=legendlist,shiftlist=shiftlist,smoothlist=smoothlist,variablelist=variablelist,typevarlist=typevarlist,freqtype=freqtype,description=description,code=code,figlayout=figlayout,colorlist=colorlist)
 
-# 5. HYWAY
+
+
+
+
+
+
+# 6. HYWAY
 #----------------------------------
 #
 description='varcommon-typevarcommon'

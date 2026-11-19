@@ -2,7 +2,7 @@ import numpy as np
 
 import buildozone
 
-def buildozoneloop2(species, periodlist, version, scenariolist, i4mpdownloadlist, fromclim, dolon, overwrite, calendar, time_units):
+def buildozoneloop2(species, origindescriptionlist, hybridperiod, hybridscenario, hybridi4mpdownload, version, dolon, overwrite, calendar, time_units):
 #------------------
     '''
     INPUT
@@ -26,10 +26,5 @@ def buildozoneloop2(species, periodlist, version, scenariolist, i4mpdownloadlist
     '''
 
     #
-    for period in periodlist :
-        for scenario in scenariolist :
-            for i4mpdownload in i4mpdownloadlist : 
 
-                print('Hallo')  
-
-                buildozone.buildozone(species=species, period=period, version=version, scenario=scenario, i4mpdownload=i4mpdownload, fromclim=fromclim, dolon=dolon, overwrite=overwrite, calendar=calendar, time_units=time_units)
+    buildozone.buildozone(species=species, origindescriptionlist=origindescriptionlist, hybridperiod=hybridperiod, hybridscenario=hybridscenario, hybridi4mpdownload=hybridi4mpdownload, version=version, dolon=dolon, overwrite=overwrite, calendar=calendar, time_units=time_units)

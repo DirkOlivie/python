@@ -65,8 +65,8 @@ def main():
                 2025,2030,2035,2040,2045,2050,2055,2060,2065,2070,2075,2080,2085,2090,2095,2100]
 
 #   
-    scenariolist=['h','hl','l','ln','m','l','vl']
-#    scenariolist=['h']
+#    scenariolist=['h','hl','l','ln','m','ml','vl']
+    scenariolist=['ml']
 
     for scenario in scenariolist :
 

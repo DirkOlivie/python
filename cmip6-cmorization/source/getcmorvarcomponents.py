@@ -217,6 +217,7 @@ def getcmorvarcomponents(var):
     elif ( var == 'emich3coch3' ) : clist=['SFCH3COCH3'] ; wlist=[1.]  ; vtype='Surface'
     elif ( var == 'emich3cooh'  ) : clist=['SFCH3COOH']  ; wlist=[1.]  ; vtype='Surface'
     elif ( var == 'emich3oh'    ) : clist=['SFCH3OH']    ; wlist=[1.]  ; vtype='Surface'
+    elif ( var == 'emich4'      ) : clist=['SFCH4']      ; wlist=[1.]  ; vtype='Surface'
     elif ( var == 'emihcho'     ) : clist=['SFCH2O']     ; wlist=[1.]  ; vtype='Surface'
     elif ( var == 'emihcooh'    ) : clist=['SFHCOOH']    ; wlist=[1.]  ; vtype='Surface'
     elif ( var == 'emimtp'      ) : clist=['SFMTERP']    ; wlist=[1.]  ; vtype='Surface' # monoterpenes

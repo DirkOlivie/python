@@ -38,7 +38,8 @@ def fill1pctco2abrupt4xco2(D, scenario, species):
     if   ( scenario == 'CMIP-1pctco2'     ) : refyear=0
     elif ( scenario == 'CMIP-abrupt4xco2' \
         or scenario == 'CMIP-abrupt2xco2' \
-        or scenario == 'CMIP-abrupt0p5xco2' ) : refyear=1850
+        or scenario == 'CMIP-abrupt0p5xco2' \
+        or scenario == 'CMIP-127ka' ) : refyear=1850
     else :
         print('+++ fill1pctco2abrupt4xco2 +++')
         print('No scenario recognized : ', scenario)
@@ -101,7 +102,11 @@ def fill1pctco2abrupt4xco2(D, scenario, species):
         elif ( scenario == 'CMIP-abrupt2xco2'   and species == 'co2' ) : D['valuelist'][itime,:] = D['valuelist'][itime,:]  + globav * 1.
 #       4.4 add the 0p5xco2 contribution
         elif ( scenario == 'CMIP-abrupt0p5xco2' and species == 'co2' ) : D['valuelist'][itime,:] = D['valuelist'][itime,:]  - globav * 0.5
-#       
+#
+        elif ( scenario == 'CMIP-127ka' and species == 'co2' ) : D['valuelist'][itime,:] = D['valuelist'][itime,:]  - globav + 275.0
+        elif ( scenario == 'CMIP-127ka' and species == 'ch4' ) : D['valuelist'][itime,:] = D['valuelist'][itime,:]  - globav + 685.0
+        elif ( scenario == 'CMIP-127ka' and species == 'n2o' ) : D['valuelist'][itime,:] = D['valuelist'][itime,:]  - globav + 255.0
+       
         else :
             print('fill1pctco2abrupt4xco2 : Nothing to be done')
 

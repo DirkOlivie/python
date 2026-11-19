@@ -23,7 +23,11 @@ def buildconcentrationloop2(scenariolist, timeresolutionlist, time_units, calend
 #
 #----------------------------
 #
+    print('+++ buildconcentrationloop2 +++')
+#
     for period in periodlist :
+
+        print('period : ', period)
 
 #       converting string period -> 2-element arrya [year0,year1]
         line=period.split('-')
@@ -31,9 +35,13 @@ def buildconcentrationloop2(scenariolist, timeresolutionlist, time_units, calend
 
 #       loop over all resolutions
         for timeresolution in timeresolutionlist :
+            print('timeresolution : ', timeresolution)
             for region in regionlist :
-                for nlat in nlatlist : 
+                print('region : ', region)
+                for nlat in nlatlist :
+                    print('nlat : ', nlat)
                     for scenario in scenariolist :
+                        print('scenario : ', scenario)
                         for i4mpdownload in i4mpdownloadlist :
-    
+                            print('i4mpdownload : ', i4mpdownload)    
                             buildconcentration.buildconcentration(scenario=scenario, timeresolution=timeresolution, time_units=time_units, calendar=calendar, region=region, specieslist=specieslist, yearrange=yearrange, version=version, i4mpdownload=i4mpdownload, nlat=nlat, overwrite=overwrite)

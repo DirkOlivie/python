@@ -25,7 +25,10 @@ def main():
     overwrite=True
         
 #   scenariolist=['scen-h']
-    scenariolist=['scen-vl']
+#   scenariolist=['scen-vl']
+#   scenariolist=['scen-m']
+#   scenariolist=['scen-l']
+    scenariolist=['scen-hl']
 
     for scenario in scenariolist :
 

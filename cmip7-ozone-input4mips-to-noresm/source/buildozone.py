@@ -3,7 +3,8 @@ import numpy as np
 from netCDF4 import Dataset
 import netCDF4 as nc
 
-import getreadyearlistozone
+#import getreadyearlistozone
+import origindescriptionlist2ascii
 
 import sys
 sys.path.insert(0,'/nird/home/olivie/code/python/cmip7-ozone-input4mips/source')
@@ -17,7 +18,7 @@ import daysince
 
 
 #
-def buildozone(species, period, version, scenario, i4mpdownload, fromclim, dolon, overwrite, calendar, time_units):
+def buildozone(species, origindescriptionlist, hybridperiod, hybridscenario, hybridi4mpdownload, version, dolon, overwrite, calendar, time_units):
 #-------------
     '''
     REMARK
@@ -55,35 +56,39 @@ def buildozone(species, period, version, scenario, i4mpdownload, fromclim, dolon
 #   I. PERIOD
 #------------
 #   period -> yearlist
-    line=period.split('-')
+#    line=period.split('-')
 
 #   standard method
-    if ( len(line) == 2) : #  
+#    if ( len(line) == 2) : #  
 #       1850-2015 
-        year0 = int(line[0])
-        year1 = int(line[1])
-        yearlist=np.arange(year0,year1+1) # list  of consecutive years
+#        year0 = int(line[0])
+#        year1 = int(line[1])
+#        yearlist=np.arange(year0,year1+1) # list  of consecutive years
 #   exceptions
-    elif ( len(line) == 3 ) :
-        if   ( period == '2015-2100-decadal'        ) : yearlist=[     2015,2020,2030,2040,2050,2060,2070,2080,2090,2100          ]
-        elif ( period == '2014-2301-decadal'        ) : yearlist=[2014,2015,2020,2030,2040,2050,2060,2070,2080,2090,2100,     2301]
-        elif ( period == '2014-2301-decadalwith2250') : yearlist=[2014,2015,2020,2030,2040,2050,2060,2070,2080,2090,2100,2250,2301]
-        elif ( period == '2014-2051-covid'          ) : yearlist=[2014,2015,2019,2020,2021,2023,2030,2040,2050,2051]
-        elif ( period == '2014-2051-halfdecadal'    ) : yearlist=[2014,2015,2020,2025,2030,2035,2040,2045,2050,2051]
-        else :
-            print('+++ buildozone +++')
-            print('No period recognized = ', period)
-            quit()                        
+#    elif ( len(line) == 3 ) :
+#        if   ( period == '2015-2100-decadal'        ) : yearlist=[     2015,2020,2030,2040,2050,2060,2070,2080,2090,2100          ]
+#        elif ( period == '2014-2301-decadal'        ) : yearlist=[2014,2015,2020,2030,2040,2050,2060,2070,2080,2090,2100,     2301]
+#        elif ( period == '2014-2301-decadalwith2250') : yearlist=[2014,2015,2020,2030,2040,2050,2060,2070,2080,2090,2100,2250,2301]
+#        elif ( period == '2014-2051-covid'          ) : yearlist=[2014,2015,2019,2020,2021,2023,2030,2040,2050,2051]
+#        elif ( period == '2014-2051-halfdecadal'    ) : yearlist=[2014,2015,2020,2025,2030,2035,2040,2045,2050,2051]
+#        else :
+#            print('+++ buildozone +++')
+#            print('No period recognized = ', period)
+#            quit()                        
 #
-    readscenario=scenario
+#    readscenario=scenario
 #
 #
 #   II. DIMENSIONS
 #-----------------
-    if   ( scenario == 'CMIP'        ) : yeartest=yearlist[-1] # last year is test year
-    elif ( scenario == 'ScenarioMIP' ) : yeartest=yearlist[0]  # fist year is test year
+#    if   ( scenario == 'CMIP'        ) : yeartest=yearlist[-1] # last year is test year
+#    elif ( scenario == 'ScenarioMIP' ) : yeartest=yearlist[0]  # fist year is test year
 
-    test      = readfieldozone.readfieldozone(species=species, year0=yeartest, year1=yeartest, scenario=scenario, i4mpdownload=i4mpdownload, fromclim=fromclim)
+    test      = readfieldozone.readfieldozone(species=species, year0       =origindescriptionlist[0]['origyear'], \
+                                                               year1       =origindescriptionlist[0]['origyear'], \
+                                                               scenario    =origindescriptionlist[0]['scenario'], \
+                                                               i4mpdownload=origindescriptionlist[0]['i4mpdownload'], \
+                                                               fromclim    =origindescriptionlist[0]['fromclim'])
     latitude  = test['latitude']
     longitude = test['longitude']
     level     = test['level']
@@ -128,31 +133,34 @@ def buildozone(species, period, version, scenario, i4mpdownload, fromclim, dolon
 #------------
     nmonth=12
 
-    nyear = len(yearlist)
-    year0 = yearlist[0]       # first element
-    year1 = yearlist[-1]      # last element 
-  
+#    nyear = len(yearlist)
+#    year0 = yearlist[0]       # first element
+#    year1 = yearlist[-1]      # last element 
+    nyear = len(origindescriptionlist) 
+
+ 
     date    = np.zeros(nyear*nmonth,dtype=int)  # integer  
     datesec = np.zeros(nyear*nmonth,dtype=int)  # integer
 
     for iyear in range(0,nyear) :
-        year=yearlist[iyear]
-        date[   iyear*nmonth:(iyear+1)*nmonth] = [116, 215, 316, 416, 516, 616, 716, 816, 916, 1016, 1116, 1216] + 10000 * year
-        datesec[iyear*nmonth:(iyear+1)*nmonth] = [43200,0,43200,0,43200,0,43200,43200,0,43200,0,43200]
+        year=origindescriptionlist[iyear]['year']
+        date[   iyear*nmonth:(iyear+1)*nmonth] = np.array([116, 215, 316, 416, 516, 616, 716, 816, 916, 1016, 1116, 1216]) + 10000 * year
+        datesec[iyear*nmonth:(iyear+1)*nmonth] = np.array([43200,0,43200,0,43200,0,43200,43200,0,43200,0,43200])
 #
 #   IV. NEW FILE
 #----------------
-    cyear0=str("%4.4i"% year0)
-    cyear1=str("%2.2i"% year1)
+#    cyear0=str("%4.4i"% year0)
+#    cyear1=str("%2.2i"% year1)
 
 #   cperiod
-    if ( year0 == year1 ) :
-        cperiod=cyear0              # one single year
-    else :
-        cperiod=cyear0+'-'+cyear1   # multiple years
+#    if ( year0 == year1 ) :
+#        cperiod=cyear0              # one single year
+#    else :
+#        cperiod=cyear0+'-'+cyear1   # multiple years
 
 #   FILENAME
-    filename='ozone_'+species+'_'+scenario+'_'+i4mpdownload+'_'+cperiod+fromclim+'_'+resolution+'_'+version+'.nc'
+#   filename='ozone_'+species+'_'+scenario+'_'+i4mpdownload+'_'+cperiod+fromclim+'_'+resolution+'_'+version+'.nc'
+    filename='ozone_'+species+'_'+hybridscenario+'_'+hybridi4mpdownload+'_'+hybridperiod+'_'+resolution+'_'+version+'.nc'
 
 ##############
 #   New file #
@@ -303,6 +311,10 @@ def buildozone(species, period, version, scenario, i4mpdownload, fromclim, dolon
     ds.t_units = 'month'
     ds.t_display_units = 'Time month'
 
+#   global data
+    dataorigin = origindescriptionlist2ascii.origindescriptionlist2ascii(origindescriptionlist)
+    ds.dataorigin = dataorigin
+
 ##################
 #   WRITE FIELDS #
 ##################
@@ -325,43 +337,49 @@ def buildozone(species, period, version, scenario, i4mpdownload, fromclim, dolon
 #
 #   Add the emission
 #   convert yearlist -> readyearlist
-    readyearlist=getreadyearlistozone.getreadyearlistozone(yearlist=yearlist, scenario=scenario, activity='ozone', i4mpdownload=i4mpdownload) # this should not depend on sector, as sectors end up in same file with same time axis
+#    readyearlist=getreadyearlistozone.getreadyearlistozone(yearlist=yearlist, scenario=scenario, activity='ozone', i4mpdownload=i4mpdownload) # this should not depend on sector, as sectors end up in same file with same time axis
 
 #   convert readyeasrlist -> yearblocklist
-    yearblocklist=yearlist2blocklist.yearlist2blocklist(yearlist=readyearlist, activity='ozone', resolution=resolution)
+#    yearblocklist=yearlist2blocklist.yearlist2blocklist(yearlist=readyearlist, activity='ozone', resolution=resolution)
 
 #   
-    print('yearlist      : ', yearlist)
-    print('readyearlist  : ', readyearlist)
-    print('yearblocklist : ', yearblocklist)  
+##    print('yearlist      : ', yearlist)
+#    print('readyearlist  : ', readyearlist)
+#    print('yearblocklist : ', yearblocklist)  
     
-    itime0=0 # important
+#    itime0=0 # important
 
-    nblock=len(yearblocklist)    
-    for iblock in range(nblock) :
-        readyear0=yearblocklist[iblock][0]       # first element in specific block
-        readyear1=yearblocklist[iblock][-1]      # last element in specific block
+#    nblock=len(yearblocklist)    
+#    for iblock in range(nblock) :
+    for iyear in range(nyear) :
+#        readyear0=yearblocklist[iblock][0]       # first element in specific block
+#        readyear1=yearblocklist[iblock][-1]      # last element in specific block
 
-        nyear=readyear1-readyear0+1
+#        nyear=readyear1-readyear0+1
 
-        itime1=itime0 + nyear*nmonth
+#        itime1=itime0 + nyear*nmonth
 
 #       read one block : can contain list of consecutive years
-        F = readfieldozone.readfieldozone(species=species, year0=readyear0, year1=readyear1, scenario=readscenario, i4mpdownload=i4mpdownload, fromclim=fromclim)
+#       F = readfieldozone.readfieldozone(species=species, year0=readyear0, year1=readyear1, scenario=readscenario, i4mpdownload=i4mpdownload, fromclim=fromclim)
+        F = readfieldozone.readfieldozone(species=species, year0        = origindescriptionlist[iyear]['origyear'    ], \
+                                                           year1        = origindescriptionlist[iyear]['origyear'    ], \
+                                                           scenario     = origindescriptionlist[iyear]['scenario'    ], \
+                                                           i4mpdownload = origindescriptionlist[iyear]['i4mpdownload'], \
+                                                           fromclim     = origindescriptionlist[iyear]['fromclim'    ])
 
 #       speciesid[itime0:itime1,0:nlev,0:nlat,0:nlon]=F['field'][0:nyear*nmonth,0:nlev,0:nlat,0:nlon]
-        if ( dolon ) : speciesid[itime0:itime1,0:nlev,0:nlat,0:nlon] =         np.flip(F['field'][0:nyear*nmonth,0:nlev,0:nlat,0:nlon], axis=1)
-        else         : speciesid[itime0:itime1,0:nlev,0:nlat       ] = np.mean(np.flip(F['field'][0:nyear*nmonth,0:nlev,0:nlat,0:nlon], axis=1),axis=3)
+        if ( dolon ) : speciesid[iyear*nmonth:(iyear+1)*nmonth,0:nlev,0:nlat,0:nlon] =         np.flip(F['field'][0:nmonth,0:nlev,0:nlat,0:nlon], axis=1)
+        else         : speciesid[iyear*nmonth:(iyear+1)*nmonth,0:nlev,0:nlat       ] = np.mean(np.flip(F['field'][0:nmonth,0:nlev,0:nlat,0:nlon], axis=1),axis=3)
 
-        print(len(dateid[   itime0:itime1]), len(date[   itime0:itime1]))
+        print(len(dateid[iyear*nmonth:(iyear+1)*nmonth]), len(date[iyear*nmonth:(iyear+1)*nmonth]))
 
-        dateid[   itime0:itime1] = date[   itime0:itime1]
-        datesecid[itime0:itime1] = datesec[itime0:itime1]
+        dateid[   iyear*nmonth:(iyear+1)*nmonth] = date[   iyear*nmonth:(iyear+1)*nmonth]
+        datesecid[iyear*nmonth:(iyear+1)*nmonth] = datesec[iyear*nmonth:(iyear+1)*nmonth]
         
-        for itime in range(itime0,itime1) :
-            timeid[itime] = daysince.daysince(refdate=refdate,enddate=date[itime], calendar=calendar) + float(datesec[itime]) / 86400. 
+        for imonth in range(nmonth) :
+            timeid[iyear*nmonth+imonth] = daysince.daysince(refdate=refdate,enddate=date[iyear*nmonth+imonth], calendar=calendar) + float(datesec[imonth]) / 86400. 
 
-        itime0=itime0+ nyear*nmonth
+#        itime0=itime0+ nyear*nmonth
 
 #    if ( dolon ) : psid[:,:,:] = 100000.
 #    else         : psid[:,:  ] = 100000.

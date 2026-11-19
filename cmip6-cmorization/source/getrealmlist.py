@@ -65,7 +65,7 @@ def getrealmlist(var, freqfile) :
                      'cod', \
                      'dms', \
                      'drybc', 'drych3coch3', 'ch3cooh', 'drych3oh','drych3cooh', 'drychocho', 'dryhcooh','drych4', 'dryco', 'dryh2', 'dryhcho', 'drydust', 'drymhp', 'dryo3', 'dryoa', 'drypan',  'dryso2', 'dryso4', 'dryss', \
-                     'emibc', 'emibvoc', 'emico', 'emic6h6', 'emich3cho', 'emidms', 'emidust', 'emiisop', 'eminh3', 'emimtp', 'emioa', 'eminox', 'emiso2', 'emiso4', 'emiss', 'emivoc', \
+                     'emibc', 'emibvoc', 'emico', 'emic6h6', 'emich3cho', 'emich4', 'emidms', 'emidust', 'emiisop', 'eminh3', 'emimtp', 'emioa', 'eminox', 'emiso2', 'emiso4', 'emiss', 'emivoc', \
                      'emic2h2', 'emic2h4','emic2h6','emic3h6','emic3h8','emich3coch3','emich3cooh','emich3oh','emihcho','emihcooh','emih2', \
                      'hcooh', \
                      'isop', \

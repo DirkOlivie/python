@@ -52,16 +52,15 @@ def getspeciesinfo(species, i4mpdownload) :
     source      = 'standard'
 
 #   cmip7
-    if ( i4mpdownload == 'CR-CMIP-1-0-0' \
-#      or i4mpdownload == 'CR-h-1-0-0' \     # should not be used
-#      or i4mpdownload == 'CR-vl-1-0-0' \    # should not be used
-        or i4mpdownload == 'CR-h-1-1-0' \
-        or i4mpdownload == 'CR-hl-1-1-0' \
-        or i4mpdownload == 'CR-l-1-1-0' \
-        or i4mpdownload == 'CR-ln-1-1-0' \
-        or i4mpdownload == 'CR-m-1-1-0' \
-        or i4mpdownload == 'CR-ml-1-1-0' \
-        or i4mpdownload == 'CR-vl-1-1-0' ) :
+    if ( i4mpdownload.index('CR-CMIP-1-0-0') >= 0 \
+      or i4mpdownload.index('CR-h-1-1-0') >= 0 \
+      or i4mpdownload.index('CR-hl-1-1-0') >= 0 \
+      or i4mpdownload.index('CR-l-1-1-0') >= 0 \
+      or i4mpdownload.index('CR-ln-1-1-0') >= 0 \
+      or i4mpdownload.index('CR-m-1-1-0') >= 0 \
+      or i4mpdownload.index('CR-ml-1-1-0') >= 0 \
+      or i4mpdownload.index('CR-vl-1-1-0') >= 0 \
+        ) :
 
 #       NoreESM species               | input4MIPs species
 #       global

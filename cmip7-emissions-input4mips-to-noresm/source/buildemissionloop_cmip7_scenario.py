@@ -47,18 +47,19 @@ def main():
     overwrite=False
 #   overwrite=True
 #
-#    scenariolist=['h','hl','l','ln','m','l','vl']
-    scenariolist=['h']
+#    scenariolist=['h','hl','l','ln','m','ml','vl']
+    scenariolist=['h','vl','m','l','ln','hl','ml']
 
     for scenario in scenariolist :
 
+#       prepare description       
         bb_desc        = []
         anthro_desc    = []
         air_desc       = []
         volc_desc      = []
         volcstrat_desc = []
 #
-#       --- YEAR 2021 : from historical ---
+#       1) --- YEAR 2021 : from scenario --- (from historical : there might be BB confusion for 4-6 sectors)
         year=2021
         bb_desc.append(       {'descriptiontype':'average','year':year,'origyearlist':[year+1],'scenariolist':['ScenarioMIP'],'i4mpdownloadlist':['IIASA-IAMC-'+scenario+'-1-1-1']})
         anthro_desc.append(   {'descriptiontype':'average','year':year,'origyearlist':[year+1],'scenariolist':['ScenarioMIP'],'i4mpdownloadlist':['IIASA-IAMC-'+scenario+'-1-1-1']})
@@ -66,7 +67,7 @@ def main():
         volc_desc.append(     {'descriptiontype':'average','year':year,'origyearlist':[year+1],'scenariolist':['ScenarioMIP'],'i4mpdownloadlist':['Aerocom2006'                  ]})
 
 
-#       --- YEARS 2022-2023-2024-2025-20300-2035-...-2100 ---
+#       2) --- YEARS 2022-2023-2024-2025-20300-2035-...-2100 ---
         yearlist = [2022,2023,2024, \
                     2025,2030,2035,2040,2045,2050,2055,2060,2065,2070,2075,2080,2085,2090,2095,2100]        
 
@@ -81,8 +82,11 @@ def main():
             air_desc.append(      {'descriptiontype':'contiguous','period':period,'scenario':'ScenarioMIP','i4mpdownload':'IIASA-IAMC-'+scenario+'-1-1-2'}) # aircraft 1-1-2     
             volc_desc.append(     {'descriptiontype':'contiguous','period':period,'scenario':'ScenarioMIP','i4mpdownload':'Aerocom2006'                  })
 
-#       --- YEAR 2105 ---
-        yearlist = [2105]
+#       3) --- YEAR 2105, ..., 2500 ---
+        yearlist = [2105,2110,2115,2120,2125,2130,2135,2140,2145,2150,2155,2160,2165,2170,2175,2180,2185,2190,2195,2200, \
+                    2205,2210,2215,2220,2225,2230,2235,2240,2245,2250,2255,2260,2265,2270,2275,2280,2285,2290,2295,2300, \
+                    2305,2310,2315,2320,2325,2330,2335,2340,2345,2350,2355,2360,2365,2370,2375,2380,2385,2390,2395,2400, \
+                    2405,2410,2415,2420,2425,2430,2435,2440,2445,2450,2455,2460,2465,2470,2475,2480,2485,2490,2495,2500]
 
         for year in yearlist :
 
@@ -95,6 +99,12 @@ def main():
             air_desc.append(      {'descriptiontype':'contiguous','period':period,'scenario':'ScenarioMIP','i4mpdownload':'IIASA-IAMC-'+scenario+'-ext-1-1-2'}) # aircraft 1-1-2     
             volc_desc.append(     {'descriptiontype':'contiguous','period':period,'scenario':'ScenarioMIP','i4mpdownload':'Aerocom2006'                  })
 
+#       4)-- YEAR 2501
+        year=2501
+        bb_desc.append(       {'descriptiontype':'average','year':year,'origyearlist':[year-1],'scenariolist':['ScenarioMIP'],'i4mpdownloadlist':['IIASA-IAMC-'+scenario+'-ext-1-1-1']})
+        anthro_desc.append(   {'descriptiontype':'average','year':year,'origyearlist':[year-1],'scenariolist':['ScenarioMIP'],'i4mpdownloadlist':['IIASA-IAMC-'+scenario+'-ext-1-1-1']})
+        air_desc.append(      {'descriptiontype':'average','year':year,'origyearlist':[year-1],'scenariolist':['ScenarioMIP'],'i4mpdownloadlist':['IIASA-IAMC-'+scenario+'-ext-1-1-2']}) # aircraft 1-1-2
+        volc_desc.append(     {'descriptiontype':'average','year':year,'origyearlist':[year-1],'scenariolist':['ScenarioMIP'],'i4mpdownloadlist':['Aerocom2006'                  ]})
 
 #       generate the description
         bb_desc        = origindescriptionlist_generate.origindescriptionlist_generate(bb_desc)

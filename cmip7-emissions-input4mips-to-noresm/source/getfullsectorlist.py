@@ -7,6 +7,7 @@ def getfullsectorlist(activity, scenario, i4mpdownload):
         (2026-07-22) added 'ScenarioMIP' as scenario possibility
         (2026-08-20) changed 'anthro' into 'anthrosurfgas' as activity possibility ['anthro' should never have been used before hopefully]
         (2026-08-25) added 'volcstratclim' as activity possibility
+        (2026-11-19) extended 'GFDL' possibility to 'GFDL', 'GFDL-NH', 'GFDL-SH' and 'GFDL-SHP' 
 
     INPUT
         activity
@@ -43,7 +44,10 @@ def getfullsectorlist(activity, scenario, i4mpdownload):
             print('+++ getfullsectorlist +++') 
             print('No scenario recognized = ', scenario)
             quit()
-    elif ( activity == 'anthrosurf' and i4mpdownload == 'GFDL' ) : sectorlist=['SINGLE'] 
+    elif ( activity == 'anthrosurf' and ( i4mpdownload == 'GFDL' \
+                                       or i4mpdownload == 'GFDL-NH' \
+                                       or i4mpdownload == 'GFDL-SH' \
+                                       or i4mpdownload == 'GFDL-SHP' ) ) : sectorlist=['SINGLE'] 
     elif ( activity == 'anthrosurf' ) : 
         if   ( srfemi == 0 ) : sectorlist=['AGR',            'TRA','DOM','SOL','WST','SHP'] # standard
         elif ( srfemi == 1 ) : sectorlist=['AGR','ENE','IND','TRA','DOM','SOL','WST','SHP'] # perturbation for emission-MIP

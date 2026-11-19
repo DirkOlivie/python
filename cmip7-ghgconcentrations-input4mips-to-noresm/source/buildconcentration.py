@@ -52,8 +52,8 @@ def buildconcentration(scenario, yearrange, specieslist, timeresolution, time_un
     '''
 #------------------------------------------------ 
 #
-    print, 'Doing ... ', scenario
-    print, 'specieslist = ', specieslist
+    print('Doing ... ', scenario)
+    print('specieslist = ', specieslist)
 #
 #   nspecies
     nspecies=len(specieslist)
@@ -101,6 +101,8 @@ def buildconcentration(scenario, yearrange, specieslist, timeresolution, time_un
     outdir='/scratch/olivie/code/python/cmip7-ghgconcentratations-input4mips-to-noresm/data/output/'+version
     if  not os.path.isdir(outdir) : os.makedirs(outdir)
 
+    print('outdir : ', outdir)
+
 #   output filename
     if   ( region == 'GLOBAL' ) : suffix = 'gm'
     elif ( region == 'ZONAL' ) : suffix = 'gnz'
@@ -110,6 +112,8 @@ def buildconcentration(scenario, yearrange, specieslist, timeresolution, time_un
         quit()
 
     filename='ghg_cmip7_'+scenario+'_'+i4mpdownload+'_'+cperiod+'_'+timeresolution+'_'+suffix+'_'+cgrid+'_'+version+'.nc'
+
+    print('filename : ', filename)
 #
 #   IV. create new NetCDF file
 #-----------------------------

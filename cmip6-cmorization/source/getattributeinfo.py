@@ -12,6 +12,9 @@ def getattributeinfo(var,realm) :
         getattributeinfo_online
         getattributeinfo_offline
 
+    MODIFICATIONS
+        (2026-11-02) added emich4
+
     '''
 
 #
@@ -61,6 +64,7 @@ def getattributeinfo(var,realm) :
       or var == 'emich3cho' \
       or var == 'emich3coch3' \
       or var == 'emich3cooh' \
+      or var == 'emich4' \
       or var == 'emich3oh' \
       or var == 'emihcho' \
       or var == 'emihcooh' \

@@ -597,9 +597,36 @@ def getbasicvarcomponents(var, expid):
           or expid == 'n1850esmGaxgGHG.LM.n30b25.20260928' \
           or expid == 'n1850esmGaxgGHG.LM.n30b25.529.20261002' \
             \
-          or expid == 'n1850GHGGaxg.LM.nor30b27.002.20261016' \
-          or expid == 'n1850esmGHGGaxg.LM.nor30b27.003.20261024' \
-          or expid == 'n1850esmGHGGaxg.LM.nor30b27.001.20261016' \
+          or expid=='n1850esmGHGGaxg.LM.nor30b27.001.20261016' \
+          or expid=='n1850GHGGaxg.LM.nor30b27.002.20261016' \
+          or expid=='n1850esmGHGGaxg.LM.nor30b27.003.20261024' \
+          or expid=='n1pctCO2-radGHGGaxg.LM.nor30b27.006.20261027' \
+          or expid=='n1pctCO2-bgcGHGGaxg.LM.nor30b27.007.20261027' \
+            \
+          or expid== 'n1850GHGGaxg.LM.nor30b27.betzy-ctrl.535.20261102' \
+            \
+          or expid=='n1850GHGGaxg.LM.nor30b27.002.20261022.oxidtest' \
+            \
+          or expid=='N1PctCO2GhgGaxg.LM.nor30b28.r1i1p1f1.004.20261029' \
+          or expid=='N4xCO2GhgGaxg.LM.nor30b28.r1i1p1f1.005.20261029' \
+          or expid=='nHistEsmGHGGaxg.LM.nor30b28.008.20261029' \
+          or expid=='n1850GHGGaxg.LM.nor30b28.betzy-ctrl.009.20261029' \
+          or expid=='nHistGHGGaxg.LM.nor30b28.r1i1p1f1.010.20261030' \
+          or expid=='n1850GHGGaxg.LM.nor30b28.011.20261102' \
+          or expid=='n1850GHGGaxg.LM.nor30b28.011_testFix.20261105' \
+          or expid=='N2xCO2GhgGaxg.LM.nor30b28.014.20261106' \
+          or expid=='N0p5xCO2GhgGaxg.LM.nor30b28.014.20261106' \
+          or expid=='N0p5xCO2GhgGaxg.LM.nor30b28.015.20261106' \
+            \
+          or expid=='nAbrupt-127kGHGGaxg.LM.nor30b29.012.20261111' \
+          or expid=='n1850GHGGaxg.LM.nor30b29.017.20261109' \
+          or expid=='n1850GHGGaxg.LM.nor30b29.017.20261109' \
+          or expid=='NHistGhgGaxg.LM.nor30b29a.r2i1p1f1.020.20261113' \
+          or expid=='NHistGhgGaxg.LM.nor30b29a.r3i1p1f1.021.20261113' \
+          or expid=='nHistEsmGHGGaxg.LM.nor30b29a.r2i1p1f1.022.20261113' \
+          or expid=='nHistEsmGHGGaxg.LM.nor30b29a.r3i1p1f1.023.20261113' \
+          or expid=='n1850esmGHGGaxg.LM.nor30b29a.024.20261116' \
+          or expid=='nFlat10GHGGaxg.LM.nor30b29a.025.20261113' \
             \
           or expid == 'n1850Gg.ne16pg3_tn14_gl4.noresm3_0_beta16.Run13.Olivia.2026-05-18_pseudo_hybrid' \
           or expid == 'n1850.ne16pg3_tn14.noresm3_0_beta18.Run14.Olivia.2026-05-28' \

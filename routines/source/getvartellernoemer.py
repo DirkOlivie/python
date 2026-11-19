@@ -31,6 +31,7 @@ def getvartellernoemer(var):
     elif ( var=='TAU_CH4_OHTROP' ) : des={'dofraction':1, 'teller':'cb_CH4', 'noemer':'r_CH4_OH_columnburden_belowtropopause', 'f' : +1.0, 'newunits':'year'} # yr-1 -> yr-1   
     elif ( var=='TAU_CH4_CHMDRY' ) : des={'dofraction':1, 'teller':'cb_CH4', 'noemer':'CHMDRY_CH4_TOT_noresm2'               , 'f' : +1.0, 'newunits':'year'}
     elif ( var=='TAU_CH4_CHML'   ) : des={'dofraction':1, 'teller':'cb_CH4', 'noemer':'CH4_CHML_columnburden'                , 'f' : +1.0, 'newunits':'year'}
+    elif ( var=='TAU_CH4_DF'     ) : des={'dofraction':1, 'teller':'cb_CH4', 'noemer':'DF_CH4'                               , 'f' : +1.0, 'newunits':'year'}
     elif ( var=='tau_ch4_oh'     ) : des={'dofraction':1, 'teller':'ch4_columnburden', 'noemer':'ch4lossoh_columnburden', 'f' : +1.0, 'newunits':'year'} # yr-1 -> yr-1  
     elif ( var=='tau_ch4_ohtrop' ) : des={'dofraction':1, 'teller':'ch4_columnburden', 'noemer':'ch4lossoh_columnburden_belowtropopause', 'f' : +1.0, 'newunits':'year'} # yr-1 -> yr-1  
     elif ( var=='tau_ch4_lossch4_trop' ) : des={'dofraction':1, 'teller':'ch4_columnburden', 'noemer':'lossch4_columnburden_belowtropopause', 'f' : +1.0, 'newunits':'year'} # yr-1 -> yr-1  

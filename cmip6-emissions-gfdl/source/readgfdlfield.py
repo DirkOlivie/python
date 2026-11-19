@@ -25,6 +25,7 @@ def readgfdlfield(activity, sector, species, year0, year1, scenario, i4mpdownloa
 
     MODIFICATIONS
         (2026-03-15) replaced 'ALL' by 'SINGLE'
+        (2026-11-19) extended i4mpdownload from 'GFDL' to 'GFDL', 'GFDL-NH', 'GFDL-SH', 'GFDL-SHP'
 
     '''
 
@@ -47,10 +48,14 @@ def readgfdlfield(activity, sector, species, year0, year1, scenario, i4mpdownloa
     Nav=6.022e23
 
 #   directory + filename
-    dir='/scratch/olivie/code/python/cmip6-emissions-gfdl/input'
-    filename=dir+'/emissions.h2.0.5x0.5.1849-2019.nc'
-    year0_file=1849
-    year1_file=2019
+    if   ( i4mpdownload == 'GFDL'     ) : dir='/scratch/olivie/code/python/cmip6-emissions-gfdl/input'                         ; filename=dir+'/emissions.h2.0.5x0.5.1849-2019.nc' ; year0_file=1849 ;  year1_file=2019
+    elif ( i4mpdownload == 'GFDL-NH'  ) : dir='/projects/NS11106K/HYway/modelling_repository/input_data/emission_perturbation' ; filename=dir+'/pert_nh_emis_h2_2019.nc'           ; year0_file=2019 ;  year1_file=2019
+    elif ( i4mpdownload == 'GFDL-SH'  ) : dir='/projects/NS11106K/HYway/modelling_repository/input_data/emission_perturbation' ; filename=dir+'/pert_sh_emis_h2_2019.nc'           ; year0_file=2019 ;  year1_file=2019
+    elif ( i4mpdownload == 'GFDL-SHP' ) : dir='/projects/NS11106K/HYway/modelling_repository/input_data/emission_perturbation' ; filename=dir+'/pert_ship_emis_h2_2019.nc'         ; year0_file=2019 ;  year1_file=2019
+    else : 
+        print('+++ readfieldh2gfdl +++')
+        print('No i4mpdownload recognized : ', i4mpdownload)
+        quit()
     yearlist, monthlist = year0year1_to_yearlistmonthlist.year0year1_to_yearlistmonthlist(year0=year0_file, year1=year1_file)
 
 #   read time
@@ -70,6 +75,8 @@ def readgfdlfield(activity, sector, species, year0, year1, scenario, i4mpdownloa
     if ( units == 'molec/cm2/s' ) : 
         field = field / Nav * Mw*1.e-3 *10000.
         units = 'kg m-2 s-1'
+    elif ( units == 'kg m-2 s-1' ) :
+        print('ok')        
     else :
         print('+++ readgfdlfield +++')     
         print('No units recognized')

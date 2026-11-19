@@ -25,7 +25,7 @@ prodlossunits='hyway'
 #
 # CH4-emissions driven
 expidlist=[\
-#           'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_ch4emi_s01_hyway_20260403', \
+           'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_ch4emi_s01_hyway_20260403', \
            'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_ch4emi_h2plus100tg_s01_hyway_20260403']
 #
 varlist=[\
@@ -137,6 +137,10 @@ varlist=[\
 'wetmhp', \
 'wetnh3', \
 'zg']
+#
+varlist=[ \
+'drych4', \
+'emich4']
 #
 freqfilelist=['monthly']
 #

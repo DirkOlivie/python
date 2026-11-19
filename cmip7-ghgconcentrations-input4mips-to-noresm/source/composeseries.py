@@ -116,6 +116,10 @@ def composeseries(scenario, yearrange, species, source, fixedvalue, timeresoluti
 
 #   III. Compare the dates in original and final series : find correspondence + latitude interpolation
 #--------------------------------------------------------
+#    print(S['timelist'])
+#    quit()    
+
+
     if ( species != '-' ) :
 #       loop over all times
         for itime in range(0,ntime) :
@@ -127,10 +131,15 @@ def composeseries(scenario, yearrange, species, source, fixedvalue, timeresoluti
             else :
                 time= F['timelist'][itime]
 
+
+            print('time : ', time)            
+
+
 #           select in original timeseries where data is equal
             isubset = ( S['timelist'] == time )
+#            print('isubset : ', isubset)
 
-#           select corresponding time and do interpolation         
+#           select corresponding time and do interpolation                         
             F['valuelist'][itime,:] = interp1d.interp1d(x=S['latitude'], fx=np.squeeze(S['valuelist'][isubset,:], axis=0), y=F['latitude']) # squeezing was necessary
 #        
         F['name']  = S['name']
@@ -150,7 +159,8 @@ def composeseries(scenario, yearrange, species, source, fixedvalue, timeresoluti
     if ( scenario == 'CMIP-1pctco2' \
       or scenario == 'CMIP-abrupt4xco2' \
       or scenario == 'CMIP-abrupt2xco2' \
-      or scenario == 'CMIP-abrupt0p5xco2' ) :
+      or scenario == 'CMIP-abrupt0p5xco2' \
+      or scenario == 'CMIP-127ka' ) :
         F = fill1pctco2abrupt4xco2.fill1pctco2abrupt4xco2(D=F, scenario=scenario, species=species)    
 
     else :
