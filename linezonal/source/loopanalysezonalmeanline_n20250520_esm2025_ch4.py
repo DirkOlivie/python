@@ -25,26 +25,32 @@ def main():
                'NFHISTnorpddmsbc_tropstratchem_01_f19_f19_r1950_s01_esm2025_20250506', \
                'UKESM1-0-LL_amip-CH4ems_r1i1p1f2_gn', \
                'CanESM5-1c-amip-ch4p-test5_amip_r1i1p1f1_gn', \
-               'MIROC-ES2L-CHEM_amip_r1i1p1f1_gn']
+               'MIROC-ES2L-CHEM_amip_r1i1p1f1_gn', \
+               'GFDL-AM4-1_amip_r1i1p1f1_gn', \
+               'GISS-E2-1_amip_r1i1p1f1_gn', \
+               'CESM2_amip_r1i1p1f1_gn'] 
 #
     refidlist=expidlist
     wlist=[1.,0.]
 #    
-    year0list=[2010,2010,2010,2010,2010,2010]
-    year1list=[2014,2014,2014,2014,2014,2014]
-    seasonlist=['YEA','YEA','YEA','YEA','YEA','YEA']
-    linestylelist=[0,0,2,0,0,0]
-    colorlist=[0,1,1,2,3,4]
-    legendlist=['CNRM-ESM2-1 (AMIP-ch4ems)', \
-                'NorESM2.3-LM-C (AMIP-ch4ems)', \
+    year0list=[2010,2010,2010,2010,2010,2010,2010,2010,2010]
+    year1list=[2014,2014,2014,2014,2014,2014,2014,2014,2014]
+    seasonlist=['YEA','YEA','YEA','YEA','YEA','YEA','YEA','YEA','YEA']
+    linestylelist=[0,0,2,0,0,0,0,0,0]
+    colorlist=[0,1,1,2,3,4,5,6,7]
+    legendlist=['CNRM-ESM2-1', \
+                'NorESM2.3-LM-C', \
                 'NorESM2.3-LM-C (AMIP)', \
-                'UKESM1-0-LL (AMIP-ch4ems)', \
-                'CanESM5-1c (AMIP-ch4ems)', \
-                'MIROC-ES2L-CHEM (AMIP-ch4ems)']
+                'UKESM1-0-LL', \
+                'CanESM5-1c', \
+                'MIROC-ES2L-CHEM', \
+                'GFDL-AM4-1', \
+                'GISS-E2-1', \
+                'CESM2'] 
 #
     description=''
     vargrouplist = [ \
-                    ['ch4_surfacelayer','CH4_SRF','CH4_SRF','ch4_surfacelayer','ch4_surfacelayer','ch4_surfacelayer'] \
+                    ['ch4_surfacelayer','CH4_SRF','CH4_SRF','ch4_surfacelayer','ch4_surfacelayer','ch4_surfacelayer','ch4_surfacelayer','ch4_surfacelayer','ch4_surfacelayer'] \
                      ]  
 #
     for varlist in vargrouplist :

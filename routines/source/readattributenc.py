@@ -19,6 +19,7 @@ def readattributenc(variable,filename,attribute):
 #   field = nc_fid.variables[variable][:]
 
     if   ( attribute == 'units'         ) : attributevalue=nc_fid.variables[variable].units         # units
+    elif ( attribute == 'unit'          ) : attributevalue=nc_fid.variables[variable].unit          # unit
     elif ( attribute == 'bounds'        ) : attributevalue=nc_fid.variables[variable].bounds        # bounds
     elif ( attribute == 'calendar'      ) : attributevalue=nc_fid.variables[variable].calendar      # calendar
     elif ( attribute == 'axis'          ) : attributevalue=nc_fid.variables[variable].axis          # axis

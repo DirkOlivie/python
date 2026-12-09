@@ -22,6 +22,7 @@ def buildoxidants(bctype, specieslist, expiddescriptionlist, scenario, time_unit
     MODIFICATIONS
         (2026-10-19) added input arguments time_units and calendar
         (2026-10-27) added input argument scenario [only to be used in final filename]
+        (2026-12-04) output directory : changed from /scratch/olivie to /datalake/NS2345/olivie
 
     REMARK
 
@@ -138,7 +139,8 @@ def buildoxidants(bctype, specieslist, expiddescriptionlist, scenario, time_unit
 ##############
 
 #   create new directory
-    outdir='/scratch/olivie/code/python/cmip7-oxidants-noresm-to-noresm/data/output/'+version
+#   outdir='/scratch/olivie/code/python/cmip7-oxidants-noresm-to-noresm/data/output/'+version
+    outdir='/datalake/NS2345K/olivie/code/python/cmip7-oxidants-noresm-to-noresm/data/output/'+version
     if  not os.path.isdir(outdir) : os.makedirs(outdir)
 
 #   create new NetCDF file

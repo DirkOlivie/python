@@ -33,10 +33,9 @@ def plotexpdependence(data, freqtypelist, \
     if ( linestylelist == None ) : linestylelist = np.zeros(nexpid,dtype=int) # all zeros
 
 #   use first variable to define plots name
-    variable=varlist[0]
-    typevar=typevarlist[0]
-    freqtype=freqtypelist[0]
-
+    variable = varlist[0]
+    typevar  = typevarlist[0]
+    freqtype = freqtypelist[0]
 
 #   figure size
     fig, ax = plt.subplots(figsize=[6,3],dpi=200) 
@@ -58,15 +57,15 @@ def plotexpdependence(data, freqtypelist, \
 #   plot the individual lines
     for ivar in range(0,nvar) : 
 #
-        y=np.zeros((nexpid),dtype='float')    
-        yerr=np.zeros((nexpid),dtype='float')
+        y    = np.zeros((nexpid),dtype='float') # empty array    
+        yerr = np.zeros((nexpid),dtype='float') # empty array
 
         for iexpid in range(nexpid) :
             y[iexpid]    = data[ivar][iexpid]['Ex']
             yerr[iexpid] = data[ivar][iexpid]['error'] # error on mean
 #
-        if ( legendlist[ivar] == '' ) : ax.errorbar(xvaluelist, y, yerr=yerr,                         color=getcolor.getcolor(color=colorlist[ivar],colorscheme=figlayout.colorscheme),marker=getmarker.getmarker(marker=linestylelist[ivar]))      # label from legendlist   
-        else                          : ax.errorbar(xvaluelist, y, yerr=yerr, label=legendlist[ivar], color=getcolor.getcolor(color=colorlist[ivar],colorscheme=figlayout.colorscheme),marker=getmarker.getmarker(marker=linestylelist[ivar]))      # label from legendlist
+        if ( legendlist[ivar] == '' ) : ax.errorbar(xvaluelist, y, yerr=yerr,                         color=getcolor.getcolor(color=colorlist[ivar],colorscheme=figlayout.colorscheme),marker=getmarker.getmarker(marker=linestylelist[ivar]), linestyle='')      # label from legendlist   
+        else                          : ax.errorbar(xvaluelist, y, yerr=yerr, label=legendlist[ivar], color=getcolor.getcolor(color=colorlist[ivar],colorscheme=figlayout.colorscheme),marker=getmarker.getmarker(marker=linestylelist[ivar]), linestyle='')      # label from legendlist
 
 #   PLOTS X- and Y-AXIS
 #    ax.axhline(0,lw=1.0,color='tab:gray',linestyle='dashed')

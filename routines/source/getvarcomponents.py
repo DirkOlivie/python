@@ -215,6 +215,7 @@ def getbasicvarcomponents(var, expid):
 
 #   CanESM5 : CH4 emissions
     elif ( var=='emich4_canesm5' ) : componentlist=['emiach4corr','emibbch4','emiotherch4','wetlandCH4prod'] ; weightlist=[1.,1.,1.,1.] 
+    elif ( var=='emich4_gfdl'    ) : componentlist=['CH4_emis3d_columnburdenfromlayersum' ,'CH4_emis'      ] ; weightlist=[1.,1.] 
 
 #                                          
 #   GHAN ERF SPLIT
@@ -598,7 +599,9 @@ def getbasicvarcomponents(var, expid):
           or expid == 'n1850esmGaxgGHG.LM.n30b25.529.20261002' \
             \
           or expid=='n1850esmGHGGaxg.LM.nor30b27.001.20261016' \
+          or expid=='n1850esmGHGGaxg.LM.nor30b27.001.20261016ext' \
           or expid=='n1850GHGGaxg.LM.nor30b27.002.20261016' \
+          or expid=='n1850GHGGaxg.LM.nor30b27.002.20261016ext' \
           or expid=='n1850esmGHGGaxg.LM.nor30b27.003.20261024' \
           or expid=='n1pctCO2-radGHGGaxg.LM.nor30b27.006.20261027' \
           or expid=='n1pctCO2-bgcGHGGaxg.LM.nor30b27.007.20261027' \
@@ -610,13 +613,16 @@ def getbasicvarcomponents(var, expid):
           or expid=='N1PctCO2GhgGaxg.LM.nor30b28.r1i1p1f1.004.20261029' \
           or expid=='N4xCO2GhgGaxg.LM.nor30b28.r1i1p1f1.005.20261029' \
           or expid=='nHistEsmGHGGaxg.LM.nor30b28.008.20261029' \
+          or expid=='nHistEsmGHGGaxg.LM.nor30b28.008.20261029ext' \
           or expid=='n1850GHGGaxg.LM.nor30b28.betzy-ctrl.009.20261029' \
           or expid=='nHistGHGGaxg.LM.nor30b28.r1i1p1f1.010.20261030' \
+          or expid=='nHistGHGGaxg.LM.nor30b28.r1i1p1f1.010.20261030ext' \
           or expid=='n1850GHGGaxg.LM.nor30b28.011.20261102' \
           or expid=='n1850GHGGaxg.LM.nor30b28.011_testFix.20261105' \
           or expid=='N2xCO2GhgGaxg.LM.nor30b28.014.20261106' \
           or expid=='N0p5xCO2GhgGaxg.LM.nor30b28.014.20261106' \
           or expid=='N0p5xCO2GhgGaxg.LM.nor30b28.015.20261106' \
+          or expid=='N4xCO2GhgGaxg.LM.nor30b28.testFractionalIceCovered' \
             \
           or expid=='nAbrupt-127kGHGGaxg.LM.nor30b29.012.20261111' \
           or expid=='n1850GHGGaxg.LM.nor30b29.017.20261109' \
@@ -624,9 +630,19 @@ def getbasicvarcomponents(var, expid):
           or expid=='NHistGhgGaxg.LM.nor30b29a.r2i1p1f1.020.20261113' \
           or expid=='NHistGhgGaxg.LM.nor30b29a.r3i1p1f1.021.20261113' \
           or expid=='nHistEsmGHGGaxg.LM.nor30b29a.r2i1p1f1.022.20261113' \
+          or expid=='nHistEsmGHGGaxg.LM.nor30b29a.r2i1p1f1.022.20261118' \
           or expid=='nHistEsmGHGGaxg.LM.nor30b29a.r3i1p1f1.023.20261113' \
           or expid=='n1850esmGHGGaxg.LM.nor30b29a.024.20261116' \
           or expid=='nFlat10GHGGaxg.LM.nor30b29a.025.20261113' \
+          or expid=='nHistGHGGaxg.LM.nor30b29a.r1i1p1f1.026.20261118' \
+          or expid=='NFlat10zecGHGGaxg.LM.nor30b29a.027.20261120' \
+          or expid=='NFlat10cdrGHGGaxg.LM.nor30b29a.028.20261120' \
+          or expid=='NFlat10revGHGGaxg.LM.nor30b29a.034.20261127' \
+          or expid=='NFlat10nzGHGGaxg.LM.nor30b29a.035.20261129' \
+            \
+          or expid=='NHistGHGonlyGhgGaxg.LM.nor30b31a.r1i1p1f1.031.20261127' \
+          or expid== 'NHistNATonlyGhgGaxg.LM.nor30b31a.r1i1p1f1.032.20261127' \
+          or expid== 'NHistAEROXIDonlyGhgGaxg.LM.nor30b31a.r1i1p1f1.033.20261127' \
             \
           or expid == 'n1850Gg.ne16pg3_tn14_gl4.noresm3_0_beta16.Run13.Olivia.2026-05-18_pseudo_hybrid' \
           or expid == 'n1850.ne16pg3_tn14.noresm3_0_beta18.Run14.Olivia.2026-05-28' \

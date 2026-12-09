@@ -44,11 +44,13 @@ def main():
     periodlist=['2021-2105'] # still used
     project='cmip7'
 #                       
-    overwrite=False
-#   overwrite=True
+#   overwrite=False
+    overwrite=True
 #
 #    scenariolist=['h','hl','l','ln','m','ml','vl']
     scenariolist=['h','vl','m','l','ln','hl','ml']
+
+    scenariolist=['vl']
 
     for scenario in scenariolist :
 
@@ -114,11 +116,11 @@ def main():
 
 #
         activitydescriptionlist=[ \
-                                { 'activity' : 'bb'                    , 'vertdist':'surface-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC']    , 'origindescriptionlist' : bb_desc}, \
-                                { 'activity' : 'anthrosurf'            , 'vertdist':'surface-to-surface' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC']    , 'origindescriptionlist' : anthro_desc}, \
-                                { 'activity' : 'anthroprof'            , 'vertdist':'surface-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC']    , 'origindescriptionlist' : anthro_desc}, \
-                                { 'activity' : 'air'                   , 'vertdist':'profile-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC']    , 'origindescriptionlist' : air_desc}, \
-                                { 'activity' : 'volc'                  , 'vertdist':'profile-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S']              , 'origindescriptionlist' : volc_desc} \
+#                                { 'activity' : 'bb'                    , 'vertdist':'surface-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC']    , 'origindescriptionlist' : bb_desc}, \
+                                { 'activity' : 'anthrosurf'            , 'vertdist':'surface-to-surface' , 'sectorliststring': 'ALL', 'specieslist':['S']    , 'origindescriptionlist' : anthro_desc} \
+#                                { 'activity' : 'anthroprof'            , 'vertdist':'surface-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC']    , 'origindescriptionlist' : anthro_desc}, \
+#                                { 'activity' : 'air'                   , 'vertdist':'profile-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC']    , 'origindescriptionlist' : air_desc}, \
+#                                { 'activity' : 'volc'                  , 'vertdist':'profile-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S']              , 'origindescriptionlist' : volc_desc} \
                                 ]
 
         scenariohybrid='scenario-'+scenario

@@ -68,9 +68,15 @@ def getfinalexpidinfo(expid) :
     elif ( expid == 'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_ch4x1p1_s01_hyway_20260403' )     : year0=2019 ; year1=2038 ; scenario='ch4pert'  ; realisation='r1' ; grid='gn'  ; model='NorESM2-LM-C' # ch4pert
     elif ( expid == 'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_h2plus100tg_s01_hyway_20260403' ) : year0=2019 ; year1=2038 ; scenario='h2pert'   ; realisation='r1' ; grid='gn'  ; model='NorESM2-LM-C' # h2pert
     elif ( expid == 'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr1850_h2emi_h2dep0p75_s01_hyway_20260403' )             : year0=2019 ; year1=2038 ; scenario='cntr1850' ; realisation='r1' ; grid='gn'  ; model='NorESM2-LM-C' # cntr1850 
-    elif ( expid == 'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_ch4emi_s01_hyway_20260403' )             : year0=2019 ; year1=2058 ; scenario='freech4cntr'   ; realisation='r1' ; grid='gn'  ; model='NorESM2-LM-C' # freech4cntr
-    elif ( expid == 'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_ch4emi_h2plus100tg_s01_hyway_20260403' ) : year0=2019 ; year1=2058 ; scenario='freech4h2pert' ; realisation='r1' ; grid='gn'  ; model='NorESM2-LM-C' # freech4cntrh2pert
-#
+#   ch4 emissions
+    elif ( expid == 'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_ch4emi_s01_hyway_20260403' )             : year0=2019 ; year1=2058 ; scenario='freech4cntr'   ; realisation='r1' ; grid='gn'  ; model='NorESM2-LM-C' # freech4
+    elif ( expid == 'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_ch4emi_h2plus100tg_s01_hyway_20260403' ) : year0=2019 ; year1=2058 ; scenario='freech4h2pert' ; realisation='r1' ; grid='gn'  ; model='NorESM2-LM-C' # freech4h2pert
+#   h2 perturbation : nh, sh, ship, air
+    elif ( expid == 'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_h2nhplus100tg_s01_hyway_20260403' )   : year0=2019 ; year1=2038 ; scenario='nhh2pert'   ; realisation='r1' ; grid='gn'  ; model='NorESM2-LM-C' # nhh2pert
+    elif ( expid == 'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_h2shplus100tg_s01_hyway_20260403' )   : year0=2019 ; year1=2038 ; scenario='shh2pert'   ; realisation='r1' ; grid='gn'  ; model='NorESM2-LM-C' # shh2pert
+    elif ( expid == 'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_h2shipplus100tg_s01_hyway_20260403' ) : year0=2019 ; year1=2038 ; scenario='shiph2pert' ; realisation='r1' ; grid='gn'  ; model='NorESM2-LM-C' # shiph2pert
+    elif ( expid == 'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_h2airplus100tg_s01_hyway_20260403' )  : year0=2019 ; year1=2038 ; scenario='avih2pert'  ; realisation='r1' ; grid='gn'  ; model='NorESM2-LM-C' # avih2pert
+
 #   METHANEMIP
 #   ssp245
     elif ( expid == 'NSSP245_tropstratchem_01_f19_tn14_s01_20241118' ) : year0=2015 ; year1=2050 ; scenario='ssp245' ; realisation='r1i1p1f1' ; grid='gn'  ; model='NorESM2-LM'

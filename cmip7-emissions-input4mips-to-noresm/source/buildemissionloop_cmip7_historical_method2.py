@@ -46,39 +46,77 @@ def main():
 #
 # 2026-02-06 : trying with BC, OC, S
 #   version='version20260206' ; vertintplist=['native'] ; noresmversionlist=['noresm3'] ; periodlist=['1849-2025'] ; resolutionlist=['0.9x1.25','ne30pg3','ne16pg3'] ; activitylist=['anthrosurf','anthroprof','bb','air','volc'] ; scenariolist=['hist']
-# 2026-10-07 : ALL -> SINGLE 
-    version='version20261007' ; vertintplist=['native'] ; noresmversionlist=['noresm3'] ; periodlist=['1849-2023'] ; resolutionlist=['ne16pg3'] ; activitylist=['anthrosurf','anthroprof','bb','air','volc']
-#   version='version20260723'
-
-    project='cmip7'
 #
-    overwrite=False
-#   overwrite=True
-#
-    bb_desc        = []
-    anthro_desc    = []
-    volc_desc      = []
+# 2026-10-07 : ALL -> SINGLE
+    if ( False ) : 
+        version='version20261007' ; vertintplist=['native'] ; noresmversionlist=['noresm3'] ; periodlist=['1849-2023'] ; resolutionlist=['ne16pg3'] ; activitylist=['anthrosurf','anthroprof','bb','air','volc']
+#       version='version20260723'
 
-    bb_desc.append(       {'descriptiontype':'contiguous','period':'1849-2023-annual','scenario':'CMIP','i4mpdownload':'DRES-CMIP-BB4CMIP7-2-0'})
-    anthro_desc.append(   {'descriptiontype':'contiguous','period':'1849-2023-annual','scenario':'CMIP','i4mpdownload':'CEDS-CMIP-2025-04-18'  })
-    volc_desc.append(     {'descriptiontype':'contiguous','period':'1849-2023-annual','scenario':'CMIP','i4mpdownload':'Aerocom2006'           })
-
-#   generate the description
-    bb_desc        = origindescriptionlist_generate.origindescriptionlist_generate(bb_desc)
-    anthro_desc    = origindescriptionlist_generate.origindescriptionlist_generate(anthro_desc)
-    volc_desc      = origindescriptionlist_generate.origindescriptionlist_generate(volc_desc)
-
-    activitydescriptionlist=[ \
-                              { 'activity' : 'bb'        , 'vertdist':'surface-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC'], 'origindescriptionlist' : bb_desc}, \
-                              { 'activity' : 'anthrosurf', 'vertdist':'surface-to-surface' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC'], 'origindescriptionlist' : anthro_desc}, \
-                              { 'activity' : 'anthroprof', 'vertdist':'surface-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC'], 'origindescriptionlist' : anthro_desc}, \
-                              { 'activity' : 'air'       , 'vertdist':'profile-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC'], 'origindescriptionlist' : anthro_desc}, \
-                              { 'activity' : 'volc'      , 'vertdist':'profile-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S']          , 'origindescriptionlist' : volc_desc}  \
-                         ]
+        project='cmip7'
 #
-    scenariohybrid='historical'
+        overwrite=False
+#       overwrite=True
 #
-    buildemissionloop2.buildemissionloop2(activitydescriptionlist=activitydescriptionlist, resolutionlist=resolutionlist, vertintplist=vertintplist, periodlist=periodlist,version=version, noresmversionlist=noresmversionlist, scenariohybrid=scenariohybrid, project=project, filelocation=filelocation, overwrite=overwrite)
+        bb_desc        = []
+        anthro_desc    = []
+        volc_desc      = []
+
+        bb_desc.append(       {'descriptiontype':'contiguous','period':'1849-2023-annual','scenario':'CMIP','i4mpdownload':'DRES-CMIP-BB4CMIP7-2-0'})
+        anthro_desc.append(   {'descriptiontype':'contiguous','period':'1849-2023-annual','scenario':'CMIP','i4mpdownload':'CEDS-CMIP-2025-04-18'  })
+        volc_desc.append(     {'descriptiontype':'contiguous','period':'1849-2023-annual','scenario':'CMIP','i4mpdownload':'Aerocom2006'           })
+
+#       generate the description
+        bb_desc        = origindescriptionlist_generate.origindescriptionlist_generate(bb_desc)
+        anthro_desc    = origindescriptionlist_generate.origindescriptionlist_generate(anthro_desc)
+        volc_desc      = origindescriptionlist_generate.origindescriptionlist_generate(volc_desc)
+
+        activitydescriptionlist=[ \
+                                  { 'activity' : 'bb'        , 'vertdist':'surface-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC'], 'origindescriptionlist' : bb_desc}, \
+                                  { 'activity' : 'anthrosurf', 'vertdist':'surface-to-surface' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC'], 'origindescriptionlist' : anthro_desc}, \
+                                  { 'activity' : 'anthroprof', 'vertdist':'surface-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC'], 'origindescriptionlist' : anthro_desc}, \
+                                  { 'activity' : 'air'       , 'vertdist':'profile-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC'], 'origindescriptionlist' : anthro_desc}, \
+                                  { 'activity' : 'volc'      , 'vertdist':'profile-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S']          , 'origindescriptionlist' : volc_desc}  \
+                                ]
+#
+        scenariohybrid='historical'
+#
+        buildemissionloop2.buildemissionloop2(activitydescriptionlist=activitydescriptionlist, resolutionlist=resolutionlist, vertintplist=vertintplist, periodlist=periodlist,version=version, noresmversionlist=noresmversionlist, scenariohybrid=scenariohybrid, project=project, filelocation=filelocation, overwrite=overwrite)
+#
+#   2026-12-08 : PERTURBATION
+    if ( True ) : 
+        version='version20261208' ; vertintplist=['native'] ; noresmversionlist=['noresm3'] ; periodlist=['1850-1850'] ; resolutionlist=['ne16pg3'] ; activitylist=['anthrosurf','anthroprof','bb','air','volc']
+
+        project='cmip7'
+#
+        overwrite=False
+#       overwrite=True
+#
+        bb_desc        = []
+        anthro_desc    = []
+        volc_desc      = []
+
+        year=1850
+        yearorig=2021
+        bb_desc.append(       {'descriptiontype':'average','year':year,'origyearlist':[yearorig],'scenariolist':['CMIP'],'i4mpdownloadlist':['DRES-CMIP-BB4CMIP7-2-0']})
+        anthro_desc.append(   {'descriptiontype':'average','year':year,'origyearlist':[yearorig],'scenariolist':['CMIP'],'i4mpdownloadlist':['CEDS-CMIP-2025-04-18'  ]})
+        volc_desc.append(     {'descriptiontype':'average','year':year,'origyearlist':[yearorig],'scenariolist':['CMIP'],'i4mpdownloadlist':['Aerocom2006'           ]})
+
+#       generate the description
+        bb_desc        = origindescriptionlist_generate.origindescriptionlist_generate(bb_desc)
+        anthro_desc    = origindescriptionlist_generate.origindescriptionlist_generate(anthro_desc)
+        volc_desc      = origindescriptionlist_generate.origindescriptionlist_generate(volc_desc)
+
+        activitydescriptionlist=[ \
+                                  { 'activity' : 'bb'        , 'vertdist':'surface-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC'], 'origindescriptionlist' : bb_desc}, \
+                                  { 'activity' : 'anthrosurf', 'vertdist':'surface-to-surface' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC'], 'origindescriptionlist' : anthro_desc}, \
+                                  { 'activity' : 'anthroprof', 'vertdist':'surface-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC'], 'origindescriptionlist' : anthro_desc}, \
+                                  { 'activity' : 'air'       , 'vertdist':'profile-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S','BC','OC'], 'origindescriptionlist' : anthro_desc}, \
+                                  { 'activity' : 'volc'      , 'vertdist':'profile-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S']          , 'origindescriptionlist' : volc_desc}  \
+                                ]
+#
+        scenariohybrid='2021as1850'
+#
+        buildemissionloop2.buildemissionloop2(activitydescriptionlist=activitydescriptionlist, resolutionlist=resolutionlist, vertintplist=vertintplist, periodlist=periodlist,version=version, noresmversionlist=noresmversionlist, scenariohybrid=scenariohybrid, project=project, filelocation=filelocation, overwrite=overwrite)
 #
 if __name__ == '__main__':
     main()

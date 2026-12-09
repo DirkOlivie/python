@@ -2,12 +2,15 @@ import glob
 import numpy as np
 from netCDF4 import Dataset
 
+import gethybrcoordgiss
+
 import sys
 #sys.path.insert(0,'/nird/home/olivie/scripts-python')
 #import experimentdefinition
 
 sys.path.insert(0,'/nird/home/olivie/scripts-python-cmip6-v2')
 import getrawdirectory
+import getrawfilename
 import getperiodlist
 import getrealm
 import getvertcoordinfo
@@ -68,6 +71,30 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
     print('year0    : ', year0)
     print('year1    : ', year1)
 #
+#   assumes experiment name is of the form : <model>_<scenario>_<realisation>_<grid>
+    expidsplitinfo=getexpidsplit.getexpidsplit(expid=expid,project=project) # split experiment name <model>_<scenario>_<realisation>_<grid> into 4 seperate variables
+    model=expidsplitinfo['model']
+
+#   vertical coordinates
+    vinfo = getvertcoordinfo.getvertcoordinfo(model=model, project=project)
+    vtype = vinfo['vtype']
+    cp0   = vinfo['cp0']
+    cps   = vinfo['cps']
+    chyam = vinfo['chyam']       # nlev
+    chybm = vinfo['chybm']
+    chyai = vinfo['chyai']       # nlev +1  
+    chybi = vinfo['chybi'] 
+    chyabnds = vinfo['chyabnds'] # nlev x2
+    chybbnds = vinfo['chybbnds'] 
+    clev     = vinfo['clev']     # name of vertical coordinate
+    clev2    = vinfo['clev2']
+    clevhalf = vinfo['clevhalf'] # name of vertical coordinate for phalf
+    clevfull = vinfo['clevfull']
+    cta      = vinfo['cta'] 
+    psorigin    = vinfo['psorigin']
+    pfullorigin = vinfo['pfullorigin']
+    phalforigin = vinfo['phalforigin']
+#
 ###########################
 #   Ozone  partial pressure
 ##########################
@@ -85,6 +112,7 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
         or var == 'co_surfacelayer' \
         or var == 'h2_surfacelayer' \
         or var == 'o3_surfacelayer' \
+        or var == 'O3_surfacelayer' \
         or var == 'oh_surfacelayer' ) :
 
         print('PASSING HERE ...')
@@ -100,7 +128,7 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
         pfull=origdata['pfull']
         print(pfull.shape)
         if ( np.max(pfull[:,0,:,:]) >= np.max(pfull[:,nlev-1,:,:]) ) : isurface=0
-        else : isurface=nlev-1
+        else                                                         : isurface=nlev-1
 #
         data = { 'field'     : np.squeeze(origdata['field'][:,isurface,:,:]), \
                  'longitude' : origdata['longitude'], \
@@ -113,6 +141,59 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
                  'monthlist' : origdata['monthlist'], \
                  'datelist'  : origdata['datelist'], \
                  'ntime'     : origdata['ntime']}
+#
+#
+###################################
+#   layersum
+###################################
+    elif ( var == 'CH4_emis3d_columnburdenfromlayersum' ) :
+#
+#       derived var info
+        if   ( var == 'CH4_emis3d_columnburdenfromlayersum'                       ) : varorig='CH4_emis3d'        ; Mw=16.0406 ; limit=''
+        else :
+            print('No var recognized : ', var)
+            quit()
+
+#       read original field (always)
+        OD=readallcmorizedfield( expid=expid, var=varorig, year0=year0, year1=year1, project=project) # will include pfull
+        field = OD['field']
+
+        nlon = OD['nlon']
+        nlat = OD['nlat']
+        nlev = OD['nlev']
+        ntime = OD['ntime']
+        units = OD['units']
+
+        area = areafraction.areafraction(latitude=OD['latitude'], longitude=OD['longitude'], outputtype='area')
+#
+#       column integration
+        column = np.zeros((OD['ntime'], OD['nlat'], OD['nlon']), dtype=float)
+
+#       
+        for ilev in range(nlev) :
+
+            units = getstandardunits.getstandardunits(units=units)
+
+            if ( units=='molecules cm-2 s-1' ) : column = column + field[:,ilev,:,:] *1.e4 * Mw *1.e-3 / Nav ; newunits = 'kg m-2 s-1'
+            else :
+                print('+++ readallcmorizedfield +++')
+                print('columnintegration : Unit not recognized : '+units)
+                quit()
+
+
+#       Generating return data
+        data = { 'field'     : column, \
+                 'longitude' : OD['longitude'], \
+                 'latitude'  : OD['latitude'], \
+                 'nlon'      : OD['nlon'], \
+                 'nlat'      : OD['nlat'], \
+                 'nlev'      : 0, \
+                 'units'     : newunits, \
+                 'yearlist'  : OD['yearlist'], \
+                 'monthlist' : OD['monthlist'], \
+                 'datelist'  : OD['datelist'], \
+                 'ntime'     : OD['ntime']}
+
 #
 ###################################
 #   columnburden using volume (not just layer thickness but whole 3D volume
@@ -254,13 +335,19 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
            \
         or var == 'ch4lossoh_columnburden' \
         or var == 'ch4losscl_columnburden' \
+        or var == 'ch4lossf_columnburden' \
         or var == 'ch4losso1d_columnburden' \
            \
         or var == 'lossch4_columnburden' \
         or var == 'lossco_columnburden' \
            \
+        or var == 'CH4_loss_columnburden' \
+        or var == 'LCH4_Cl_prod_columnburden' \
+        or var == 'LCH4_prod_columnburden' \
+           \
         or var == 'ch4lossoh_columnburden_abovetropopause' \
         or var == 'ch4losscl_columnburden_abovetropopause' \
+        or var == 'ch4lossf_columnburden_abovetropopause' \
         or var == 'ch4losso1d_columnburden_abovetropopause' \
            \
         or var == 'ch4lossoh_columnburden_belowtropopause' \
@@ -276,12 +363,18 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
         if   ( var == 'ch4_columnburden'                       ) : varorig='ch4'        ; Mw=16.0406 ; limit=''
         elif ( var == 'ch4lossoh_columnburden'                 ) : varorig='ch4lossoh'  ; Mw=16.0406 ; limit=''
         elif ( var == 'ch4losscl_columnburden'                 ) : varorig='ch4losscl'  ; Mw=16.0406 ; limit=''
+        elif ( var == 'ch4lossf_columnburden'                  ) : varorig='ch4lossf'   ; Mw=16.0406 ; limit=''
         elif ( var == 'ch4losso1d_columnburden'                ) : varorig='ch4losso1d' ; Mw=16.0406 ; limit=''
 #
         elif ( var == 'lossch4_columnburden'                   ) : varorig='lossch4'    ; Mw=16.0406 ; limit=''
 #
+        elif ( var == 'CH4_loss_columnburden'                  ) : varorig='CH4_loss'    ; Mw=16.0406 ; limit=''
+        elif ( var == 'LCH4_Cl_prod_columnburden'              ) : varorig='LCH4_Cl_prod'; Mw=16.0406 ; limit=''
+        elif ( var == 'LCH4_prod_columnburden'                 ) : varorig='LCH4_prod'   ; Mw=16.0406 ; limit=''
+#
         elif ( var == 'ch4lossoh_columnburden_abovetropopause' ) : varorig='ch4lossoh'  ; Mw=16.0406 ; limit='abovetropopause'
         elif ( var == 'ch4losscl_columnburden_abovetropopause' ) : varorig='ch4losscl'  ; Mw=16.0406 ; limit='abovetropopause'
+        elif ( var == 'ch4lossf_columnburden_abovetropopause'  ) : varorig='ch4lossf'   ; Mw=16.0406 ; limit='abovetropopause'
         elif ( var == 'ch4losso1d_columnburden_abovetropopause') : varorig='ch4losso1d' ; Mw=16.0406 ; limit='abovetropopause'
 #
         elif ( var == 'ch4lossoh_columnburden_belowtropopause' ) : varorig='ch4lossoh'  ; Mw=16.0406 ; limit='belowtropopause'
@@ -311,7 +404,7 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
         units = OD['units']
 
 #       read temperature (always)
-        T=readallcmorizedfield( expid=expid, var='ta', year0=year0, year1=year1, project=project)
+        T=readallcmorizedfield( expid=expid, var=cta, year0=year0, year1=year1, project=project)
         nlev0=T['nlev'] # original number of levels
 #
         print('nlev  : ', nlev )
@@ -510,6 +603,7 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
             units = getstandardunits.getstandardunits(units=units)
 
             if   ( units=='mol mol-1'          ) : column = column + dm * field[:,ilev,:,:] * Mw / Mwair                         ; newunits = 'kg m-2'
+            elif ( units=='mol mol-1 s-1'      ) : column = column + dm * field[:,ilev,:,:] * Mw / Mwair                         ; newunits = 'kg m-2 s-1'
             elif ( units=='kg kg-1'            ) : column = column + dm * field[:,ilev,:,:]                                      ; newunits = 'kg m-2'
             elif ( units=='kg-1'               ) : column = column + dm * field[:,ilev,:,:]                                      ; newunits = 'm-2'
             elif ( units=='m-3'                ) : column = column + dm * field[:,ilev,:,:] / density                            ; newunits = 'm-2'
@@ -551,66 +645,79 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
 #
         nmonth=12
 #
-        expidsplitinfo=getexpidsplit.getexpidsplit(expid=expid,project=project)
-        model=expidsplitinfo['model']        
+#       assumes experiment name is of the form : <model>_<scenario>_<realisation>_<grid>
+#        expidsplitinfo=getexpidsplit.getexpidsplit(expid=expid,project=project) # split experiment name <model>_<scenario>_<realisation>_<grid> into 4 seperate variables
+#        model=expidsplitinfo['model']        
 
 #       vertical coordinfo
-        vinfo = getvertcoordinfo.getvertcoordinfo(model=model, project=project)
-        vtype = vinfo['vtype']
-        cp0   = vinfo['cp0']
-        cps   = vinfo['cps']
-        chyam = vinfo['chyam']       # nlev
-        chybm = vinfo['chybm']
-        chyai = vinfo['chyai']       # nlev +1  
-        chybi = vinfo['chybi']
-        chyabnds = vinfo['chyabnds'] # nlev x2
-        chybbnds = vinfo['chybbnds']
-        clev     = vinfo['clev']     # name of vertical coordinate
-        psorigin=vinfo['psorigin']
-        pfullorigin = vinfo['pfullorigin']
-        phalforigin = vinfo['phalforigin']
+#        vinfo = getvertcoordinfo.getvertcoordinfo(model=model, project=project)
+#        vtype = vinfo['vtype']
+#        cp0   = vinfo['cp0']
+#        cps   = vinfo['cps']
+#        chyam = vinfo['chyam']       # nlev
+#        chybm = vinfo['chybm']
+#        chyai = vinfo['chyai']       # nlev +1  
+#        chybi = vinfo['chybi']
+#        chyabnds = vinfo['chyabnds'] # nlev x2
+#        chybbnds = vinfo['chybbnds']
+#        clev     = vinfo['clev']     # name of vertical coordinate
+#        clevhalf = vinfo['clevhalf'] # name of vertical coordinate for phalf
+#        clevfull = vinfo['clevfull']
+#        cta      = vinfo['cta'] 
+#        psorigin    = vinfo['psorigin']
+#        pfullorigin = vinfo['pfullorigin']
+#        phalforigin = vinfo['phalforigin']       
 
 #       directory
-        directory = getrawdirectory.getrawdirectory(expid=expid,var=var,project=project,freqfile='monthly')
-        realm = getrealm.getrealm(var=var,freqfile='monthly',model=model)
+        directory = getrawdirectory.getrawdirectory(expid=expid,var=var,project=project,freqfile='monthly') # find the directory
+        realm     = getrealm.getrealm(var=var,freqfile='monthly',model=model)
 
 #       list of all files with correct variable 
         fvar = var
         if ( model == 'DLR-EMAC' and var == 'cl' ) : fvar='cl_corrected'
 
-        if ( project == 'hyway' ) : 
-            regex=fvar+'_monthly_*[0-9].nc'
-        else :
-            regex=fvar+'_'+realm+'_*[0-9].nc'
-        filelist=glob.glob(directory+'/'+regex)
-        filelist.sort()
+
+# ------ NOT USED - COMMENTED OUT (2026-11-21)       
+#        if ( project == 'hyway' ) : 
+#            regex=fvar+'_monthly_*[0-9].nc'
+#        else :
+#            regex=fvar+'_'+realm+'_*[0-9].nc'
+
+#       filelist covering the whole period
+#        filelist=glob.glob(directory+'/'+regex)                                         # obtain list of all the files with correct realm/timefrequency
+#        filelist.sort()
+#------- NOT USED 
 
 #       list of all periods
-        periodlist=getperiodlist.getperiodlist(expid, var, project, freqfile='monthly')
+        periodlist=getperiodlist.getperiodlist(expid, var, project, freqfile='monthly') # obtain the periods based on the file names
 
 #       loop over all periods and read all the files which have at least a partial overlap
         first=True
 
         for iperiod in range(0,periodlist['nperiod']) :
 
-            period=periodlist['periodlist'][iperiod]
-            year0file=periodlist['year0list'][iperiod]
-            year1file=periodlist['year1list'][iperiod]
+            period    = periodlist['periodlist'][iperiod]
+            year0file = periodlist['year0list' ][iperiod]
+            year1file = periodlist['year1list' ][iperiod]
 
-            if ( year0 <= year1file and year1 >= year0file ) :
+            if ( year0 <= year1file and year1 >= year0file ) : # check partial overlap
 
-#               read netcdf file
-                if ( project == 'hyway' ) :
-                    regex=fvar+'_monthly_*'+period+'.nc'
-                else :
-                    regex=fvar+'_'+realm+'_*'+period+'.nc'
-                filelist=glob.glob(directory+'/'+regex)
+#               read netcdf file which has specific period in its name
+#                if ( project == 'hyway' ) :
+#                    regex=fvar+'_monthly_*'+period+'.nc'
+#                else :
+#                    regex=fvar+'_'+realm+'_*'+period+'.nc'
+#                filelist=glob.glob(directory+'/'+regex)        # obtain fileslist
 
-                if ( len(filelist) != 1 ) :
-                    print('Expected only 1 file in list')
-                    print('filelist : ', filelist)
+#                if ( len(filelist) != 1 ) :
+#                    print('+++ readallcmorizedfield +++')
+#                    print('Expected only 1 file in list')
+#                    print('filelist : ', filelist)
 
-                nc_f=filelist[0]
+#               filename is single element in file list
+#                nc_f=filelist[0]
+
+                nc_f= directory+'/'+getrawfilename.getrawfilename(expid=expid,var=fvar,period=period,freqfile='monthly',project=project)
 
                 print(nc_f)
                 nc_fid= Dataset(nc_f, 'r')
@@ -684,14 +791,25 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
                     if ( ndim == 4 ) :
 
 # distinguish between model levels (lev as coordinate) and 19 pressure levels
-                        if ( clev in dimensions ) : # model levels
+                        if ( clev     in dimensions \
+                          or clev2    in dimensions \
+                          or clevhalf in dimensions \
+                          or clevfull in dimensions ) : # model levels
 
+                            if ( clev in dimensions ) : clev_actual = clev
+                            elif ( clev2 in dimensions ) : clev_actual = clev2
+                            elif ( clevhalf in dimensions ) : clev_actual = clevhalf
+                            elif ( clevfull in dimensions ) : clev_actual = delvfull
+                            else :
+                                print('+++ readallcmorizedfield +++')
+                                print('No vertical coordinate recognized in dimensions : ', dimensions)
+                                quit()
 
                             if ( model == 'EC-Earth3-AerChem' ) :
-                                lev_dim = nc_fid.dimensions[clev]
+                                lev_dim = nc_fid.dimensions[clev_actual]
                                 nlev = lev_dim.size                                
                             else : 
-                                levs=np.array(nc_fid.variables[clev][:]) # model levels 
+                                levs=np.array(nc_fid.variables[clev_actual][:]) # model levels 
                                 nlev=len(levs)
 
                             # p0
@@ -702,8 +820,14 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
                                     p0   = np.array(nc_fid.variables[cp0][:])   
                             else               : p0   = 1. 
                             # hyam / hybm
-                            if ( chyam != '' ) : hyam = np.array(nc_fid.variables[chyam][:]) # hyam
-                            if ( chybm != '' ) : hybm = np.array(nc_fid.variables[chybm][:]) # hybm
+                            if ( chyam != '' ) : 
+                                if ( model == 'GISS-E2-1' and project == 'esm2025ch4') : hyam = gethybrcoordgiss.gethybrcoordgiss(var=chyam)
+                                else                                                   : hyam = np.array(nc_fid.variables[chyam][:]) # hyam
+
+                            if ( chybm != '' ) : 
+                                if ( model == 'GISS-E2-1' and project == 'esm2025ch4') : hybm = gethybrcoordgiss.gethybrcoordgiss(var=chybm)
+                                else                                                   : hybm = np.array(nc_fid.variables[chybm][:]) # hybm
+
                             # hyai / hybi
                             if ( chyai != '' ) :
                                 if ( model == 'OsloCTM3v1-2' ) :                                     
@@ -721,10 +845,15 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
                                     
                             # hyabnds / hybbnds
                             if ( chyabnds != '' ) : 
-                                hyabnds = np.array(nc_fid.variables[chyabnds][:]) # hyabnds
+                                if (   model == 'GISS-E2-1'  and project == 'esm2025ch4') : hyabnds = gethybrcoordgiss.gethybrcoordgiss(var=chyabnds)
+                                elif ( model == 'GFDL-AM4-1' and project == 'esm2025ch4') : hyabnds = readnc.readnc(chyabnds,'/datalake/NS2345K/olivie/noresm/cases-group/esm2025-ch4/data-download/GFDL/amip-CH4ems/GFDL-AM4p1.198001-201712.airmass.nc')
+                                else                                                      : hyabnds = np.array(nc_fid.variables[chyabnds][:]) # hyabnds
                                 hyai = hybnds2hy.hybnds2hy(hyabnds)
+
                             if ( chybbnds != '' ) : 
-                                hybbnds = np.array(nc_fid.variables[chybbnds][:]) # hybbnds
+                                if (   model == 'GISS-E2-1'  and project == 'esm2025ch4') : hybbnds = gethybrcoordgiss.gethybrcoordgiss(var=chybbnds)
+                                elif ( model == 'GFDL-AM4-1' and project == 'esm2025ch4') : hybbnds = readnc.readnc(chybbnds,'/datalake/NS2345K/olivie/noresm/cases-group/esm2025-ch4/data-download/GFDL/amip-CH4ems/GFDL-AM4p1.198001-201712.airmass.nc')
+                                else                                                      : hybbnds = np.array(nc_fid.variables[chybbnds][:]) # hybbnds
                                 hybi = hybnds2hy.hybnds2hy(hybbnds)    
 
                             # units_ps
@@ -825,7 +954,10 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
         if ( ndim == 4 and ( var != 'phalf' and var != 'pfull' ) ) : 
 
 #           model levels
-            if ( clev in dimensions ) :
+            if ( clev     in dimensions \
+              or clev2    in dimensions \
+              or clevhalf in dimensions \
+              or clevfull in dimensions ) :
 
 #               height coordinate # UKESM
                 if ( vtype == 'hybrheight' ) :  
@@ -856,7 +988,7 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
                     if ( phalforigin == 'ps-based' ) :
                         field_phalf=calculate4dpressure.calculate4dpressure(p0=p0,ps=pslist,hya=hyai,hyb=hybi)  # calculate pfull-field based on ps # before ps = pslist
                         units_phalf=units_ps
-                    elif ( phalforigin == 'psbased' ) : 
+                    elif ( phalforigin == 'self' ) : 
                         phalf=readallcmorizedfield( expid=expid, var='phalf',year0=year0, year1=year1, project=project)
                         field_phalf=phalf['field']
                         units_phalf=phalf['units']
@@ -912,7 +1044,10 @@ def readallcmorizedfield( expid, var, year0, year1, project=None):
                 'units_pfull' : units_pfull})
 
 #           phalf            
-            if ( clev in dimensions and phalforigin != '' ) : # not to be done if plev19
+            if ( ( clev     in dimensions \
+                or clev2    in dimensions \
+                or clevhalf in dimensions \
+                or clevfull in dimensions ) and phalforigin != '' ) : # not to be done if plev19
                 data.update({ \
 ##                   'phalf'     : field_phalf[isubset,:,:,:], \ # isubset selection not anymore needed
                     'phalf'     : field_phalf[:,:,:,:], \

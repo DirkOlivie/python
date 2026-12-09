@@ -37,7 +37,7 @@ def readsingleseries (expid=None, variable=None, typevar=None, freqtype=None) :
     year1=expidinfo['year1']
     globdatadir=expidinfo['globdatadir']
 
-#   globdatadir='timeblocks-v3'  # ERIK / Erik / erik
+#    globdatadir='timeblocks-v3'  # ERIK / Erik / erik
 #
     if ( chem == 'fullchem') : 
         if   ( variable == 'SFisoprene')  : cvariable = 'SFISOP'  

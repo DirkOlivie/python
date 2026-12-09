@@ -21,6 +21,7 @@ def buildconcentration(scenario, yearrange, specieslist, timeresolution, time_un
     MODIFICATIONS
 	    (2025-09-12) added possibility for cmip7 in the filename
         (2026-08-29) added possibility for non-cmip7 species : CH2BR2, H2, OCS
+        (2026-11-30) added ds.close() at the end
 
     AIM 
 	    create ANNUAL files (containing full annual cycle)
@@ -261,3 +262,6 @@ def buildconcentration(scenario, yearrange, specieslist, timeresolution, time_un
 
     for itime in range(ntime) :
         timeid[itime] = daysince.daysince(refdate=refdate,enddate=F['timelist'][itime], calendar=calendar)
+
+#   closing the Netcdf file
+    ds.close()

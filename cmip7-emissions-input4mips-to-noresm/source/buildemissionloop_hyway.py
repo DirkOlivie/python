@@ -1,6 +1,6 @@
 import cfilelocation
 import buildemissionloop2
-
+import origindescriptionlist_generate
 
 def main():
 #---------------------------------
@@ -65,7 +65,21 @@ def main():
                               { 'activity' : 'bb'    , 'vertdist':'surface-to-profile' , 'sectorliststring': 'ALL', 'specieslist':['S' ,'BC','OC'      ]                 , 'i4mpdownload':'DRES-CMIP-BB4CMIP7-2-0'  }  \
                          ]
 #
-    buildemissionloop2.buildemissionloop2(groupdescriptionlist=groupdescriptionlist, resolutionlist=resolutionlist, vertintplist=vertintplist, periodlist=periodlist,version=version, noresmversionlist=noresmversionlist, scenariolist=scenariolist, project=project, filelocation=filelocation, overwrite=overwrite)
+# 2026-11-18 : 2019 only H2 : +100Tg/yr H2 in NH, +100Tg/yr H2 in SH and +100Tg/yr H2 in shipping
+    scenariohybrid='historical'
+    version='version20261118' ; vertintplist=['native'] ; noresmversionlist=['noresm2'] ; periodlist=['2019-2019'] ; resolutionlist=['1.9x2.5']
+    project='hyway'
+    overwrite=False
+
+    perturbationlist=['GFDL-NH','GFDL-SH','GFDL-SHP']
+    for perturbation in perturbationlist :
+
+        anthro_desc = [ {'descriptiontype':'average','year':2019,'origyearlist':[2019],'scenariolist':['hist'],'i4mpdownloadlist':[perturbation]} ]
+        anthro_desc = origindescriptionlist_generate.origindescriptionlist_generate(anthro_desc)
+
+        activitydescriptionlist=[ { 'activity' : 'anthrosurf'            , 'vertdist':'surface-to-surface' , 'sectorliststring': 'ALL', 'specieslist':['H2']    , 'origindescriptionlist' : anthro_desc} ]    
+                                
+        buildemissionloop2.buildemissionloop2(activitydescriptionlist=activitydescriptionlist, resolutionlist=resolutionlist, vertintplist=vertintplist, periodlist=periodlist,version=version, noresmversionlist=noresmversionlist, scenariohybrid=scenariohybrid, project=project, filelocation=filelocation, overwrite=overwrite)
 #
 if __name__ == '__main__':
     main()

@@ -139,6 +139,14 @@ def getbasicexpidlist ( expid ) :
 #
 # NORESM3.0-beta03 piControl
     elif ( expid == 'n1850.ne16_tn14.nor3_b03-rc3.20250925ext' ) : readexpidlist=['n1850.ne16_tn14.nor3_b03-rc3.20250925','n1850.ne16_tn14.nor3_b03-rc3_yr0031.20250928']
+#
+# CMIP7 
+#   picontrol emission-driven
+    elif ( expid == 'n1850esmGHGGaxg.LM.nor30b27.001.20261016ext' ) : readexpidlist = ['n1850esmGHGGaxg.LM.nor30b27.001.20261016', 'n1850esmGHGGaxg.LM.nor30b27.003.20261024', 'n1850esmGHGGaxg.LM.nor30b29a.024.20261116']
+#   picontrol concentration-driven
+    elif ( expid == 'n1850GHGGaxg.LM.nor30b27.002.20261016ext' ) : readexpidlist = ['n1850GHGGaxg.LM.nor30b27.002.20261016', 'n1850GHGGaxg.LM.nor30b28.011.20261102', 'n1850GHGGaxg.LM.nor30b29.017.20261109']
+#   historical concentration-driven member 1
+    elif ( expid == 'nHistGHGGaxg.LM.nor30b28.r1i1p1f1.010.20261030ext' ) : readexpidlist=['nHistGHGGaxg.LM.nor30b28.r1i1p1f1.010.20261030','nHistGHGGaxg.LM.nor30b29a.r1i1p1f1.026.20261118']   
 
 # ELSE
     else : readexpidlist = [expid]

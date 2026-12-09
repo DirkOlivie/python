@@ -3,7 +3,7 @@ sys.path.insert(0,'/nird/home/olivie/code/python/routines/source')
 
 import stool
 
-def getcmorvarcomponents(var):
+def getcmorvarcomponents(var, expid=None):
 #-----------------------
     '''
     INPUT
@@ -16,9 +16,12 @@ def getcmorvarcomponents(var):
         action  : None | expand (pfull and phalf) | columnintegrate)
 
 
-
     CALLED BY
         obtainfield    
+
+    MODIFICATIONS
+        (2026-12-03) added extra argument "expid" to function call
+
 
     '''
     grav = 9.81
@@ -79,7 +82,9 @@ def getcmorvarcomponents(var):
     elif ( var == 'emidms'  ) : clist=['SFDMS']                           ; wlist=[1.]    ; vtype='Surface'
     elif ( var == 'emidust' ) : clist=stool.addbeg('SFDST_',['A2','A3'])  ; wlist=[1.,1.] ; vtype='Surface' 
     elif ( var == 'emiisop' ) : clist=['SFISOP']; wlist=[1.] ; vtype='Surface'   
-    elif ( var == 'emih2'   ) : clist=['SFH2']; wlist=[1.] ; vtype='Surface'   
+    elif ( var == 'emih2'   ) : 
+        if ( expid == 'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_h2airplus100tg_s01_hyway_2026040' ) : clist=['SFH2','H2_CMXF'] ; wlist=[1.,1.] ; vtype='Surface'   
+        else                                                                                                                         : clist=['SFH2'          ] ; wlist=[1.]    ; vtype='Surface'
     elif ( var == 'eminh3'  ) : clist=['SFNH3'] ; wlist=[1.] ; vtype='Surface'
     elif ( var == 'eminox'  ) : clist=['SFNO','NO_CMXF','SFNO2','NO2_CMXF'] ; wlist=[Mw_N/Mw_NO, Mw_N/Mw_NO, Mw_N/Mw_NO2, Mw_N/Mw_NO2] ; vtype='Surface'  # as N   
 #    elif ( var == 'emilnox' ) :    

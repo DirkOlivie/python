@@ -55,19 +55,23 @@ def main():
 # 2026-09-27
     version='version20260927' ; vertintplist=['native'] ; noresmversionlist=['noresm3'] ; resolutionlist=['1.9x2.5']
 
-    periodlist=['2022-2100'] # still used
     project='cmip7'
 #                       
     overwrite=False
 #   overwrite=True
 #
-    yearlist = [2022,2023,2024, \
-                2025,2030,2035,2040,2045,2050,2055,2060,2065,2070,2075,2080,2085,2090,2095,2100]
-
-#   
+#   STANDARD
+#    periodlist=['2022-2100']
+#    yearlist = [2022,2023,2024, \
+#                2025,2030,2035,2040,2045,2050,2055,2060,2065,2070,2075,2080,2085,2090,2095,2100]
 #    scenariolist=['h','hl','l','ln','m','ml','vl']
-    scenariolist=['ml']
 
+#   EXTENSION
+    periodlist=['2120-2500']
+    yearlist = [2120,2150,2200,2300,2500]
+#   scenariolist=['h-ext','vl-ext','m-ext','l-ext','hl-ext','ml-ext','ln-ext']
+    scenariolist=['ln-ext']
+#
     for scenario in scenariolist :
 
         bb_desc        = []

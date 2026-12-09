@@ -42,6 +42,7 @@ def getspeciesinfo(species, i4mpdownload) :
     MODIFICATIONS
 	    (2025-09-12)
         (2026-08-27) : extension to full-chemistry 
+        (2026-11-30) : replaced i4mpdownload.index('...') by i4mpdownload.find('...')
     '''
 #------------------------
 # 
@@ -51,15 +52,27 @@ def getspeciesinfo(species, i4mpdownload) :
     fixedvalue  = None
     source      = 'standard'
 
+    print('i4mpdownload : ', i4mpdownload)
 #   cmip7
-    if ( i4mpdownload.index('CR-CMIP-1-0-0') >= 0 \
-      or i4mpdownload.index('CR-h-1-1-0') >= 0 \
-      or i4mpdownload.index('CR-hl-1-1-0') >= 0 \
-      or i4mpdownload.index('CR-l-1-1-0') >= 0 \
-      or i4mpdownload.index('CR-ln-1-1-0') >= 0 \
-      or i4mpdownload.index('CR-m-1-1-0') >= 0 \
-      or i4mpdownload.index('CR-ml-1-1-0') >= 0 \
-      or i4mpdownload.index('CR-vl-1-1-0') >= 0 \
+    if ( \
+#        historical / piControl
+         i4mpdownload.find('CR-CMIP-1-0-0') >= 0 \
+#        scenario
+      or i4mpdownload.find('CR-h-1-1-0' ) >= 0 \
+      or i4mpdownload.find('CR-hl-1-1-0') >= 0 \
+      or i4mpdownload.find('CR-l-1-1-0' ) >= 0 \
+      or i4mpdownload.find('CR-ln-1-1-0') >= 0 \
+      or i4mpdownload.find('CR-m-1-1-0' ) >= 0 \
+      or i4mpdownload.find('CR-ml-1-1-0') >= 0 \
+      or i4mpdownload.find('CR-vl-1-1-0') >= 0 \
+#        scenario extemsions
+      or i4mpdownload.find('CR-h-ext-1-1-0' ) >= 0 \
+      or i4mpdownload.find('CR-hl-ext-1-1-0') >= 0 \
+      or i4mpdownload.find('CR-l-ext-1-1-0' ) >= 0 \
+      or i4mpdownload.find('CR-ln-ext-1-1-0') >= 0 \
+      or i4mpdownload.find('CR-m-ext-1-1-0' ) >= 0 \
+      or i4mpdownload.find('CR-ml-ext-1-1-0') >= 0 \
+      or i4mpdownload.find('CR-vl-ext-1-1-0') >= 0 \
         ) :
 
 #       NoreESM species               | input4MIPs species

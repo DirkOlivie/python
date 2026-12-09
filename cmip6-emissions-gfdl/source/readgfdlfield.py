@@ -48,10 +48,10 @@ def readgfdlfield(activity, sector, species, year0, year1, scenario, i4mpdownloa
     Nav=6.022e23
 
 #   directory + filename
-    if   ( i4mpdownload == 'GFDL'     ) : dir='/scratch/olivie/code/python/cmip6-emissions-gfdl/input'                         ; filename=dir+'/emissions.h2.0.5x0.5.1849-2019.nc' ; year0_file=1849 ;  year1_file=2019
-    elif ( i4mpdownload == 'GFDL-NH'  ) : dir='/projects/NS11106K/HYway/modelling_repository/input_data/emission_perturbation' ; filename=dir+'/pert_nh_emis_h2_2019.nc'           ; year0_file=2019 ;  year1_file=2019
-    elif ( i4mpdownload == 'GFDL-SH'  ) : dir='/projects/NS11106K/HYway/modelling_repository/input_data/emission_perturbation' ; filename=dir+'/pert_sh_emis_h2_2019.nc'           ; year0_file=2019 ;  year1_file=2019
-    elif ( i4mpdownload == 'GFDL-SHP' ) : dir='/projects/NS11106K/HYway/modelling_repository/input_data/emission_perturbation' ; filename=dir+'/pert_ship_emis_h2_2019.nc'         ; year0_file=2019 ;  year1_file=2019
+    if   ( i4mpdownload == 'GFDL'     ) : dir='/scratch/olivie/code/python/cmip6-emissions-gfdl/input'                         ; filename=dir+'/emissions.h2.0.5x0.5.1849-2019.nc' ; year0_file=1849 ;  year1_file=2019 ; cvar=activity ; cunits='units'
+    elif ( i4mpdownload == 'GFDL-NH'  ) : dir='/projects/NS11106K/HYway/modelling_repository/input_data/emission_perturbation' ; filename=dir+'/pert_nh_emis_h2_2019.nc'           ; year0_file=2019 ;  year1_file=2019 ; cvar=activity ; cunits='unit'
+    elif ( i4mpdownload == 'GFDL-SH'  ) : dir='/projects/NS11106K/HYway/modelling_repository/input_data/emission_perturbation' ; filename=dir+'/pert_sh_emis_h2_2019.nc'           ; year0_file=2019 ;  year1_file=2019 ; cvar=activity ; cunits='unit'
+    elif ( i4mpdownload == 'GFDL-SHP' ) : dir='/projects/NS11106K/HYway/modelling_repository/input_data/emission_perturbation' ; filename=dir+'/pert_ship_emis_h2_2019.nc'         ; year0_file=2019 ;  year1_file=2019 ; cvar='ship'   ; cunits='units'
     else : 
         print('+++ readfieldh2gfdl +++')
         print('No i4mpdownload recognized : ', i4mpdownload)
@@ -68,8 +68,8 @@ def readgfdlfield(activity, sector, species, year0, year1, scenario, i4mpdownloa
         quit()
 
 #   read field
-    field=readnc.readnc(activity, filename)
-    units=readattributenc.readattributenc(activity, filename, 'units') # units
+    field = readnc.readnc(                  cvar, filename        ) # field
+    units = readattributenc.readattributenc(cvar, filename, cunits) # units
 
 #   change units : molec/cm2/s -> kg m-2 s-1
     if ( units == 'molec/cm2/s' ) : 

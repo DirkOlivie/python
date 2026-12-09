@@ -31,7 +31,7 @@ if ( False ) :
 #
 #   piControl / historical
 #
-    overwrite    = True
+    overwrite    = False
     version      = 'version20260829'
 #
     scenariolist = ['CMIP'] ; i4mpdownloadlist = ['CR-CMIP-1-0-0'] 
@@ -39,9 +39,11 @@ if ( False ) :
 #
     buildconcentrationloop2.buildconcentrationloop2(scenariolist=scenariolist, timeresolutionlist=timeresolutionlist, time_units=time_units, calendar=calendar, specieslist=specieslist, periodlist=periodlist, regionlist=regionlist, version=version, i4mpdownloadlist=i4mpdownloadlist, nlatlist=nlatlist, overwrite=overwrite)
 
-if ( True ) :
+if ( False ) :
 #
-    overwrite    = True
+#   scenarios
+#
+    overwrite    = False
     version      = 'version20260829'
 #
     scenariolist     = ['ScenarioMIP'] ; i4mpdownloadlist = ['CR-h-1-1-0' , \
@@ -52,5 +54,23 @@ if ( True ) :
                                                              'CR-ml-1-1-0', \
                                                              'CR-vl-1-1-0']
     periodlist = ['2022-2100']
+#    
+    buildconcentrationloop2.buildconcentrationloop2(scenariolist=scenariolist, timeresolutionlist=timeresolutionlist, time_units=time_units, calendar=calendar, specieslist=specieslist, periodlist=periodlist, regionlist=regionlist, version=version, i4mpdownloadlist=i4mpdownloadlist, nlatlist=nlatlist, overwrite=overwrite)
+
+if ( True ) :
+#
+#   scenarios
+#
+    overwrite    = True
+    version      = 'version20260829'
+#
+    scenariolist     = ['ScenarioMIP'] ; i4mpdownloadlist = ['CR-h-ext-1-1-0' , \
+                                                             'CR-hl-ext-1-1-0', \
+                                                             'CR-l-ext-1-1-0' , \
+                                                             'CR-ln-ext-1-1-0', \
+                                                             'CR-m-ext-1-1-0' , \
+                                                             'CR-ml-ext-1-1-0', \
+                                                             'CR-vl-ext-1-1-0']
+    periodlist = ['2120-2500']
 #    
     buildconcentrationloop2.buildconcentrationloop2(scenariolist=scenariolist, timeresolutionlist=timeresolutionlist, time_units=time_units, calendar=calendar, specieslist=specieslist, periodlist=periodlist, regionlist=regionlist, version=version, i4mpdownloadlist=i4mpdownloadlist, nlatlist=nlatlist, overwrite=overwrite)

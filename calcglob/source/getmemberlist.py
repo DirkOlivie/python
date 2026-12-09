@@ -118,6 +118,16 @@ def getmemberlist ( expid ) :
                                                                           'NSSP370frc2_02_f19_tn14_20191118', \
                                                                           'NSSP370frc2_03_f19_tn14_20191118'] 
 #
+#   CMIP7 ne16pg3
+#   concentration-driven historical
+    elif ( expid == 'nHistGHGGaxg.LM.nor30b28.r1r2r3i1p1f1.010.20261030' ) : memberlist = ['nHistGHGGaxg.LM.nor30b28.r1i1p1f1.010.20261030ext', \
+                                                                                           'NHistGhgGaxg.LM.nor30b29a.r2i1p1f1.020.20261113'  , \
+                                                                                           'NHistGhgGaxg.LM.nor30b29a.r3i1p1f1.021.20261113'  ]  
+#   emissions-driven historical
+    elif ( expid == 'nHistEsmGHGGaxg.LM.nor30b28.r1r2r3i1p1f1.008.20261029' ) : memberlist = [ 'nHistEsmGHGGaxg.LM.nor30b28.008.20261029', \
+                                                                                               'nHistEsmGHGGaxg.LM.nor30b29a.r2i1p1f1.022.20261118', \
+                                                                                               'nHistEsmGHGGaxg.LM.nor30b29a.r3i1p1f1.023.20261113' ]   
+
     else : memberlist = [expid]
 
     return memberlist

@@ -1,5 +1,7 @@
 import getmonthlength
 
+from datetime import datetime
+
 def daysince(refdate, enddate, calendar):
 #------------
     '''
@@ -52,6 +54,7 @@ def daysince(refdate, enddate, calendar):
 #       current monthlength
         monthlen = getmonthlength.getmonthlength(year=year, month=month, calendar=calendar)
 #
+
 #       try to step by 1 month if on 1st of month
         if ( ( year != endyear ) and (day == 1) ) :
 
@@ -82,6 +85,12 @@ def daysince(refdate, enddate, calendar):
                     month = 1
                     year = year +1
 #
+        currentDateAndTime = datetime.now()
+#        print("The current date and time is", currentDateAndTime)
+#        print("year, month, day : ", year, month, day)
+#        print("endyear, endmonth, endday : ", endyear, endmonth, endday)
+#        print("diff : ", diff)
+
 #    print('--- daysince ---')
 #
     return diff

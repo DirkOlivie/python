@@ -59,6 +59,7 @@ def obtainfield(expid,var,year,month,day,hour,desiredunits,cdim,freqfile) :
     MODIFICATION
         (2025-05-21) extension to zlev20 (altitude)
         (2026-02-07) added input variables : day and hour
+        (2026-12-03) added extra argument "expid" to function call getcmorvarcomponents
 
     '''
 
@@ -82,7 +83,7 @@ def obtainfield(expid,var,year,month,day,hour,desiredunits,cdim,freqfile) :
 
 #   2. READ ORIGINAL DATA 
 #   2.1 contributing fields
-    clist,wlist,cnoemer,action = getcmorvarcomponents.getcmorvarcomponents(var=var) # contains final units
+    clist,wlist,cnoemer,action = getcmorvarcomponents.getcmorvarcomponents(var=var, expid=expid) # contains final units
     ncomp=len(clist)
 
 #   2.2 teller : add up contributions

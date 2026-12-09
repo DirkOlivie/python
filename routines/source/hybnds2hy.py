@@ -14,9 +14,9 @@ def hybnds2hy(hybnds) :
     '''
 
 #   check
-#    print('+++ hybnds2hy +++')
-#    print('hbnds (shape) : ', hybnds.shape)
-#    print('hybnds : ', hybnds)
+    print('+++ hybnds2hy +++')
+    print('hbnds (shape) : ', hybnds.shape)
+    print('hybnds : ', hybnds)
  
     nlev,nbnds= hybnds.shape
 

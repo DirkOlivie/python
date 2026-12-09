@@ -36,6 +36,10 @@ def builde90(species, resolution, period, version, overwrite):
     CALLS
 	    readnc
  	    daysince
+
+    MODIFICATIONS
+        (2026-11-30) : extended for 'scenario-ext'
+
    ''' 
 #
     nmonth=12
@@ -49,6 +53,8 @@ def builde90(species, resolution, period, version, overwrite):
 
     elif ( period == 'scenario' ) : yearlist=[2022,2023,2024, \
                                               2025,2030,2035,2040,2045,2050,2055,2060,2065,2070,2075,2080,2085,2090,2095,2100]
+
+    elif ( period == 'scenario-ext' ) : yearlist=[2120, 2150, 2200, 2300, 2500]
  
     else : 
         print('+++ builde90 +++')

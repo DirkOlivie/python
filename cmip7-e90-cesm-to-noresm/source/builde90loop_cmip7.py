@@ -24,7 +24,8 @@ def main():
                       'C2H4','C2H6','C3H6','C3H8','CO','NH3','NO']
     resolutionlist = ['0.9x1.25']
 #   periodlist     = ['histclimo']
-    periodlist     = ['scenario']
+#   periodlist     = ['scenario']
+    periodlist     = ['scenario-ext']
 #
     overwrite=False
 #   overwrite=True
@@ -36,7 +37,8 @@ def main():
     specieslist    = ['C2H4','C2H6','C3H6','C3H8','CO','NH3','NO']
     resolutionlist = ['1.9x2.5']
 #   periodlist     = ['histclimo']
-    periodlist     = ['scenario']
+#   periodlist     = ['scenario']
+    periodlist     = ['scenario-ext']
 #
     overwrite=False
 #   overwrite=True

@@ -45,7 +45,7 @@ def main():
         origindescriptionlist.append(tmp)
 #
 #   buildozoneloop2
-    buildozoneloop2.buildozoneloop2(species=species, origindescriptionlist=origindescriptionlist, hybridperiod=hybridperiod, hybridscenario=hybridscenario, hybridi4mpdownload=hybridi4mpdownload,version=version, dolon=dolon, overwrite=overwrite, calendar=calendar, time_units=time_units)
+#    buildozoneloop2.buildozoneloop2(species=species, origindescriptionlist=origindescriptionlist, hybridperiod=hybridperiod, hybridscenario=hybridscenario, hybridi4mpdownload=hybridi4mpdownload,version=version, dolon=dolon, overwrite=overwrite, calendar=calendar, time_units=time_units)
 
 #   II. historical
 #-----------------
@@ -73,7 +73,7 @@ def main():
         origindescriptionlist.append(tmp)    
 
 #   buildozoneloop2
-    buildozoneloop2.buildozoneloop2(species=species, origindescriptionlist=origindescriptionlist, hybridperiod=hybridperiod, hybridscenario=hybridscenario, hybridi4mpdownload=hybridi4mpdownload,version=version, dolon=dolon, overwrite=overwrite, calendar=calendar, time_units=time_units)
+#   buildozoneloop2.buildozoneloop2(species=species, origindescriptionlist=origindescriptionlist, hybridperiod=hybridperiod, hybridscenario=hybridscenario, hybridi4mpdownload=hybridi4mpdownload,version=version, dolon=dolon, overwrite=overwrite, calendar=calendar, time_units=time_units)
 #
 #   III. scenario
 #----------------
@@ -82,13 +82,15 @@ def main():
 
     calendar='noleap' ; time_units='days since 1750-01-01'
 
-#   scenariolist=['h','hl','l','ln','m','ml','vl']
-    scenariolist=['h','hl','l'     ,'m'     ,'vl']
+    scenariolist=['h','hl','l','ln','m','ml','vl']
+#   scenariolist=['h','hl','l'     ,'m'     ,'vl']
+#   scenariolist=[             'ln',    'ml'     ]
 
 #   loop over all scenearios
     for scenario in scenariolist :
 
-        hybridperiod='2021-2101'
+#       hybridperiod='2021-2101'
+        hybridperiod='2021-2501'
         hybridscenario='ScenarioMIP'
         hybridi4mpdownload='FZJ-CMIP-ozone-'+scenario+'-1-0'
 
@@ -106,9 +108,9 @@ def main():
             tmp = { 'year' : year, 'origyear': year, 'fromclim' : '', 'i4mpdownload' : 'FZJ-CMIP-ozone-'+scenario+'-1-0', 'scenario' : 'ScenarioMIP'}
             origindescriptionlist.append(tmp)
 
-#       2100 (part 2)
-#        yearlist=[2200,2300,2400,2500,2501]
-        yearlist=[2101]
+#       2100 (part 3)
+        yearlist=[2200,2300,2400,2500,2501]
+#        yearlist=[2101]
         for year in yearlist :
             tmp = { 'year' : year, 'origyear': 2100, 'fromclim' : '', 'i4mpdownload' : 'FZJ-CMIP-ozone-'+scenario+'-1-0', 'scenario' : 'ScenarioMIP'}
             origindescriptionlist.append(tmp)

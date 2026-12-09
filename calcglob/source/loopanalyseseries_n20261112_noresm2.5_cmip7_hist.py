@@ -23,10 +23,10 @@ expidlist=[ \
            'n1850GHGGaxg.LM.nor30b29.017.20261109', \
             \
            'nHistEsmGHGGaxg.LM.nor30b28.008.20261029', \
-           'nHistEsmGHGGaxg.LM.nor30b29a.r2i1p1f1.022.20261113', \
+           'nHistEsmGHGGaxg.LM.nor30b29a.r2i1p1f1.022.20261118', \
            'nHistEsmGHGGaxg.LM.nor30b29a.r3i1p1f1.023.20261113', \
 
-           'nHistGHGGaxg.LM.nor30b28.r1i1p1f1.010.20261030', \
+           'nHistGHGGaxg.LM.nor30b28.r1i1p1f1.010.20261030ext', \
            'NHistGhgGaxg.LM.nor30b29a.r2i1p1f1.020.20261113', \
            'NHistGhgGaxg.LM.nor30b29a.r3i1p1f1.021.20261113' \
           ]

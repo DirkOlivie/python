@@ -24,30 +24,38 @@ def main():
 #   overwrite=False
     overwrite=True
         
-#   scenariolist=['scen-h']
-#   scenariolist=['scen-vl']
-#   scenariolist=['scen-m']
-#   scenariolist=['scen-l']
-    scenariolist=['scen-hl']
+    scenariolist=['h']
+#   scenariolist=['vl']
+#   scenariolist=['m']
+#   scenariolist=['l']
+#   scenariolist=['hl']
+#   scenariolist=['ml']
+#   scenariolist=['ln']
 
     for scenario in scenariolist :
 
         expiddescriptionlist = [ \
-                             { 'year' : 2021, 'expid' : 'NF1850norbc_2022'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
-                             { 'year' : 2022, 'expid' : 'NF1850norbc_2022'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
-                             { 'year' : 2025, 'expid' : 'NF1850norbc_2025'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
-                             { 'year' : 2030, 'expid' : 'NF1850norbc_2030'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
-                             { 'year' : 2040, 'expid' : 'NF1850norbc_2040'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
-                             { 'year' : 2050, 'expid' : 'NF1850norbc_2050'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
-                             { 'year' : 2060, 'expid' : 'NF1850norbc_2060'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
-                             { 'year' : 2070, 'expid' : 'NF1850norbc_2070'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
-                             { 'year' : 2080, 'expid' : 'NF1850norbc_2080'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
-                             { 'year' : 2090, 'expid' : 'NF1850norbc_2090'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
-                             { 'year' : 2100, 'expid' : 'NF1850norbc_2100'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
-                             { 'year' : 2101, 'expid' : 'NF1850norbc_2100'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'}
+#                             { 'year' : 2021, 'expid' : 'NF1850norbc_2022scen-'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+#                             { 'year' : 2022, 'expid' : 'NF1850norbc_2022scen-'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+#                             { 'year' : 2025, 'expid' : 'NF1850norbc_2025scen-'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+#                             { 'year' : 2030, 'expid' : 'NF1850norbc_2030scen-'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+#                             { 'year' : 2040, 'expid' : 'NF1850norbc_2040scen-'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+#                             { 'year' : 2050, 'expid' : 'NF1850norbc_2050scen-'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+#                             { 'year' : 2060, 'expid' : 'NF1850norbc_2060scen-'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+#                             { 'year' : 2070, 'expid' : 'NF1850norbc_2070scen-'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+#                             { 'year' : 2080, 'expid' : 'NF1850norbc_2080scen-'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+#                             { 'year' : 2090, 'expid' : 'NF1850norbc_2090scen-'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+#                             { 'year' : 2100, 'expid' : 'NF1850norbc_2100scen-'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+#                             { 'year' : 2101, 'expid' : 'NF1850norbc_2100'+scenario+'_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'}
+                             { 'year' : 2120, 'expid' : 'NF1850norbc_2120scen-'+scenario+'-ext_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+                             { 'year' : 2150, 'expid' : 'NF1850norbc_2150scen-'+scenario+'-ext_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+                             { 'year' : 2200, 'expid' : 'NF1850norbc_2200scen-'+scenario+'-ext_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+                             { 'year' : 2300, 'expid' : 'NF1850norbc_2300scen-'+scenario+'-ext_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+                             { 'year' : 2500, 'expid' : 'NF1850norbc_2500scen-'+scenario+'-ext_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'} , \
+                             { 'year' : 2501, 'expid' : 'NF1850norbc_2501scen-'+scenario+'-ext_tropstratchem_f19_f19_t02_20260829'          , 'period' : '0021-0030'}   \
                            ]
 #
-        buildoxidantsloop2.buildoxidantsloop2(bctype=bctype, specieslist=specieslist, expiddescriptionlist=expiddescriptionlist, scenario=scenario, time_units=time_units, calendar=calendar, version=version, overwrite=overwrite)
+        buildoxidantsloop2.buildoxidantsloop2(bctype=bctype, specieslist=specieslist, expiddescriptionlist=expiddescriptionlist, scenario='scen-'+scenario, time_units=time_units, calendar=calendar, version=version, overwrite=overwrite)
 
 
 if __name__ == '__main__':

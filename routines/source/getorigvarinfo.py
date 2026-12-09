@@ -240,8 +240,13 @@ def getorigvarinfo(var) :
 #
     elif ( var == 'ch4lossoh_columnburden' )  : varorig='ch4lossoh'  ; method='columnintegration'
     elif ( var == 'ch4losscl_columnburden' )  : varorig='ch4losscl'  ; method='columnintegration'
-    elif ( var == 'ch4losso1d_columnburden' ) : varorig='ch4losso1d' ; method='columnintegration'
+    elif ( var == 'ch4lossf_columnburden'  )  : varorig='ch4lossf'   ; method='columnintegration'
+    elif ( var == 'ch4losso1d_columnburden')  : varorig='ch4losso1d' ; method='columnintegration'
     elif ( var == 'lossch4_columnburden' )    : varorig='lossch4'    ; method='columnintegration'
+#
+    elif ( var == 'CH4_loss_columnburden' )   : varorig='CH4_loss'    ; method='columnintegration'
+    elif ( var == 'LCH4_Cl_prod_columnburden' ) : varorig='LCH4_Cl_prod' ; method='columnintegration'
+    elif ( var == 'LCH4_prod_columnburden'    ) : varorig='LCH4_prod'    ; method='columnintegration'
 #
     elif ( var == 'lossco_columnburden' )     : varorig='lossco'     ; method='columnintegration'
 #
@@ -258,7 +263,10 @@ def getorigvarinfo(var) :
 
 #   column burden using volume field
     elif ( var == 'lossch4_columnburdenfromvolume' )    : varorig='lossch4'    ; method='columnintegrationfromvolume'    
-#
+
+#   column burden summing layer values
+    elif ( var == 'CH4_emis3d_columnburdenfromlayersum' )    : varorig='CH4_emis3d'    ; method='columnintegrationfromlayersum'
+
     elif ( '_layer' in var) : 
         line    = var.split('_layer')    # O3_layer06
         ilayer  = int(line[1])            # will give layer number

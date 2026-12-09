@@ -12,7 +12,7 @@ figlayout=cfiglayout.CFigLayout(xrange=[1530.,1850.])
 figlayout=cfiglayout.CFigLayout(xrange=[ 925.,1800.])
 figlayout=cfiglayout.CFigLayout(xrange=[1350.,1750.])
 figlayout=cfiglayout.CFigLayout(xrange=[1400.,2030.])
-figlayout=cfiglayout.CFigLayout(xrange=[0,600.])
+figlayout=cfiglayout.CFigLayout(xrange=[0,780.])
 
 
 # 2. NORESM2.5 and NORESM2-MM (CMIP6) and cesm3
@@ -35,11 +35,14 @@ expidlist=[ \
            'n1pctCO2-bgcGHGGaxg.LM.nor30b27.007.20261027', \
             \
            'N4xCO2GhgGaxg.LM.nor30b28.r1i1p1f1.005.20261029', \
+           'N4xCO2GhgGaxg.LM.nor30b28.testFractionalIceCovered', \
            'N2xCO2GhgGaxg.LM.nor30b28.014.20261106', \
            'N0p5xCO2GhgGaxg.LM.nor30b28.015.20261106', \
             \
            'nAbrupt-127kGHGGaxg.LM.nor30b29.012.20261111', \
-           'nFlat10GHGGaxg.LM.nor30b29a.025.20261113' \
+           'nFlat10GHGGaxg.LM.nor30b29a.025.20261113', \
+           'NFlat10zecGHGGaxg.LM.nor30b29a.027.20261120', \
+           'NFlat10cdrGHGGaxg.LM.nor30b29a.028.20261120' \
           ]
 #
 legendlist=['NorESM2-MM', \
@@ -58,11 +61,14 @@ legendlist=['NorESM2-MM', \
             'b27 (#007, 1pct-bgc)', \
              \
             'b28 (#005, 4xco2)', \
+            'b28 (corr, 4xco2)', \
             'b28 (#014, 2xco2)', \
             'b28 (#015, 0.5xco2)', \
              \
             'b29 (#012, 127ka)', \
-            'b29 (#025, flat-10)' \
+            'b29 (#025, flat10)', \
+            'b29 (#025, flat10-zec)', \
+            'b29 (#025, flat10-cdr)' \
            ] 
 
    
@@ -71,11 +77,11 @@ refidlist=expidlist # become 1 object
 #
 wlist=[1.,0.]
 #
-smoothlist    = [0,0,         0,0,0, 0,0,0, 0,0,0,       0,0,0,       0,0]
-shiftlist     = [-1199,-1599, 0,0,0, 0,0,0, 100,100,100, 100,100,100, 100,100]
-colorlist     = [0,1,         2,2,2, 3,3,3, 4,5,6,       7,8,9,       10,11]
-linestylelist = [2,2,         0,0,0, 0,0,0, 0,0,0,       0,0,0,       0,0]
-linewidthlist = [1,1,         2,2,2, 2,2,2, 2,2,2,       2,2,2,       2,2]
+smoothlist    = [0,0,         0,0,0, 0,0,0, 0,0,0,       0,0,0,0,         0,0,0,0]
+shiftlist     = [-1199,-1599, 0,0,0, 0,0,0, 100,100,100, 100,100,100,100, 100,100,100,100]
+colorlist     = [0,1,         2,2,2, 3,3,3, 4,5,6,       7,6,8,9,         10,11,12,13]
+linestylelist = [2,2,         0,0,0, 0,0,0, 0,0,0,       0,0,0,0,         0,0,0,0]
+linewidthlist = [1,1,         2,2,2, 2,2,2, 2,2,2,       2,2,2,2,         2,2,2,2]
 
 #
 # tempocn

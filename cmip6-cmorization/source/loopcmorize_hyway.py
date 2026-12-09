@@ -24,9 +24,15 @@ prodlossunits='hyway'
 #           'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr1850_h2emi_h2dep0p75_s01_hyway_20260403']
 #
 # CH4-emissions driven
+#expidlist=[\
+#           'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_ch4emi_s01_hyway_20260403', \
+#           'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_ch4emi_h2plus100tg_s01_hyway_20260403']
+# H2 local emission perturbations
 expidlist=[\
-           'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_ch4emi_s01_hyway_20260403', \
-           'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_ch4emi_h2plus100tg_s01_hyway_20260403']
+           'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_h2nhplus100tg_s01_hyway_20260403', \
+           'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_h2shplus100tg_s01_hyway_20260403', \
+           'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_h2shipplus100tg_s01_hyway_20260403', \
+           'NFSSP245norpddmsbc_tropstratchem_sdyn_01_f19_f19_cntr2019_h2emi_h2dep0p75_h2airplus100tg_s01_hyway_20260403']
 #
 varlist=[\
 'airmass', \
@@ -138,9 +144,9 @@ varlist=[\
 'wetnh3', \
 'zg']
 #
-varlist=[ \
-'drych4', \
-'emich4']
+#varlist=[ \
+#'drych4', \
+#'emich4']
 #
 freqfilelist=['monthly']
 #
